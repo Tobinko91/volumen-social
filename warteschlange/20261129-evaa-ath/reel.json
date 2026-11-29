@@ -1,0 +1,52 @@
+{
+ "thema": "evaa-ath",
+ "ruhig": true,
+ "untertitel": false,
+ "live": {
+  "base": "EVAA",
+  "tief_ab_ts": 1794169971
+ },
+ "frage": {
+  "name": "$EVAA"
+ },
+ "szenen": [
+  {
+   "bild": "szene_0.png",
+   "chart": {
+    "base": "EVAA",
+    "intervall": "4h",
+    "anzahl": 84,
+    "titel": "EVAA \u00b7 4h",
+    "box": [
+     40,
+     430,
+     1040,
+     1560
+    ]
+   },
+   "text": "EVAA is at {preis}. That is {fach} times its low from three weeks ago.",
+   "text_ohne": "EVAA more than doubled in three weeks."
+  },
+  {
+   "bild": "szene_1.png",
+   "chart": {
+    "base": "EVAA",
+    "intervall": "1d",
+    "anzahl": 400,
+    "titel": "EVAA \u00b7 daily \u00b7 all-time high",
+    "box": [
+     40,
+     430,
+     1040,
+     1560
+    ]
+   },
+   "text": "The all-time high sits at {{hoch}}. EVAA is now {{vom_hoch}} away from it.",
+   "text_ohne": "The all-time high is still above the price."
+  },
+  {
+   "bild": "szene_2.png",
+   "text": "Our view: we expect a breakout and a new all-time high for EVAA. We'll see. Full disclosure: we hold EVAA ourselves."
+  }
+ ]
+}
