@@ -1,0 +1,41 @@
+{
+ "thema": "fight-short",
+ "live": {
+  "base": "FIGHT",
+  "tief_ab_ts": 1795910400
+ },
+ "frage": {
+  "name": "$FIGHT"
+ },
+ "szenen": [
+  {
+   "bild": "szene_0.png",
+   "chart": {
+    "base": "FIGHT",
+    "intervall": "15m",
+    "anzahl": 160,
+    "titel": "FIGHT \u00b7 15m \u00b7 live",
+    "box": [
+     40,
+     470,
+     1040,
+     1560
+    ]
+   },
+   "text": "FIGHT is at {preis}. That is {fach} times its Sunday low.",
+   "text_ohne": "FIGHT went up about six times since Sunday."
+  },
+  {
+   "bild": "szene_1.png",
+   "text": "And the crowd flipped: on Binance, the share of accounts betting short jumped from eighteen to seventy-five percent in a day. The biggest traders are still fifty-seven percent long."
+  },
+  {
+   "bild": "szene_2.png",
+   "text": "Shorts got liquidated almost three times as often as longs."
+  },
+  {
+   "bild": "szene_3.png",
+   "text": "Our view: we think FIGHT drops in the next hours. Half of more than a thousand similar runs peaked within two days. We'll see. Disclosure: we are short FIGHT ourselves."
+  }
+ ]
+}
