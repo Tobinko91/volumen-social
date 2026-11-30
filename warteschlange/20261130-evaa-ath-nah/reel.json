@@ -1,0 +1,55 @@
+{
+ "thema": "evaa-ath-nah",
+ "ruhig": true,
+ "untertitel": false,
+ "live": {
+  "base": "EVAA",
+  "tief_ab_ts": 1794209785,
+  "abbruch": {
+   "preis_unter": 9.5
+  }
+ },
+ "frage": {
+  "name": "$EVAA"
+ },
+ "szenen": [
+  {
+   "bild": "szene_0.png",
+   "chart": {
+    "base": "EVAA",
+    "intervall": "4h",
+    "anzahl": 84,
+    "titel": "EVAA \u00b7 4h",
+    "box": [
+     40,
+     430,
+     1040,
+     1560
+    ]
+   },
+   "text": "We called it. Yesterday we said: we expect a breakout. Today EVAA is at {preis}.",
+   "text_ohne": "We called it. Yesterday we said: we expect a breakout. Today EVAA is close to its all-time high."
+  },
+  {
+   "bild": "szene_1.png",
+   "chart": {
+    "base": "EVAA",
+    "intervall": "1d",
+    "anzahl": 400,
+    "titel": "EVAA \u00b7 daily \u00b7 all-time high",
+    "box": [
+     40,
+     430,
+     1040,
+     1560
+    ]
+   },
+   "text": "The all-time high sits at {{hoch}}. EVAA is just {{vom_hoch}} away from it.",
+   "text_ohne": "EVAA is just a few percent away from its all-time high."
+  },
+  {
+   "bild": "szene_2.png",
+   "text": "Our view stays the same: we expect a new all-time high. We'll see. Disclosure: we hold EVAA ourselves. Follow us so you don't miss the next call."
+  }
+ ]
+}
