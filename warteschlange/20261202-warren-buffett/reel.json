@@ -1,0 +1,46 @@
+{
+ "thema": "warren-buffett",
+ "schluss_frage": "what's the best Buffett lesson you learned?",
+ "szenen": [
+  {
+   "bild": "szene_0.png",
+   "foto": {
+    "person": "buffett",
+    "kopf": "Warren Buffett 1930 \u2013 2026",
+    "unter": "The Oracle of Omaha died at 96",
+    "etikett": "REST IN PEACE"
+   },
+   "text": "Warren Buffett, the Oracle of Omaha, has died at ninety-six. Berkshire Hathaway says he passed away peacefully."
+  },
+  {
+   "bild": "szene_1.png",
+   "text": "It started in 1942. At eleven, he bought his first stock for one hundred fourteen dollars, money he had saved since he was six."
+  },
+  {
+   "bild": "szene_2.png",
+   "text": "In 1956 he started his own investment partnership. In 1965 he took control of a struggling textile company: Berkshire Hathaway."
+  },
+  {
+   "bild": "szene_3.png",
+   "text": "He turned it into a one trillion dollar company. Coca-Cola, GEICO, Apple. Fifty-five years as CEO."
+  },
+  {
+   "bild": "szene_4.png",
+   "text": "He had many friends, but only one business partner: Charlie Munger. Buffett called him the architect of today's Berkshire."
+  },
+  {
+   "bild": "szene_5.png",
+   "text": "And he gave most of his fortune away. Billions to charity during his lifetime."
+  },
+  {
+   "bild": "szene_6.png",
+   "text": "And he never liked Bitcoin. He called it rat poison squared. Love him or not, he was a legend. Rest in peace, Warren.",
+   "foto": {
+    "person": "buffett",
+    "kopf": "He never liked Bitcoin.",
+    "unter": "\u201cRat poison squared\u201d (2018)",
+    "etikett": "AND CRYPTO?"
+   }
+  }
+ ]
+}
