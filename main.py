@@ -63,7 +63,7 @@ def lade_sperrliste() -> set[str]:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("format", choices=sorted(formate.FORMATE) + ["wissen", "news", "coincheck", "wal", "karussell", "termine", "willkommen", "warum", "formation", "lehrbuch", "liquiditaet", "liqmap", "signallab"])
+    ap.add_argument("format", choices=sorted(formate.FORMATE) + ["wissen", "news", "coincheck", "wal", "karussell", "termine", "willkommen", "warum", "formation", "lehrbuch", "musterschule", "liquiditaet", "liqmap", "signallab"])
     ap.add_argument("--thema", help="nur bei wissen: bestimmtes Thema (id aus inhalte/wissen.yaml)")
     ap.add_argument("--eil", action="store_true", help="nur bei news: nur senden, wenn es eine Eilmeldung gibt")
     ap.add_argument("--nur-mit-stimme", action="store_true", help="nur bei willkommen: ohne Stimme nicht senden")
@@ -108,6 +108,8 @@ def main() -> int:
         return formation_video(args, cfg, geheim, sperr)
     if args.format == "lehrbuch":
         return lehrbuch_video(args, cfg, geheim, sperr)
+    if args.format == "musterschule":
+        return musterschule_video(args, cfg, geheim, sperr)
     if args.format == "liquiditaet":
         return liquiditaet_beitrag(args, cfg, geheim, sperr)
     if args.format == "liqmap":
@@ -368,6 +370,61 @@ def lehrbuch_video(args, cfg, geheim, sperr) -> int:
     if args.senden:
         vorschlag(args, geheim, cfg, ordner, f"📚 The textbook is WRONG: {titel}\nStimme: {quelle}"
                   + (f"\nAuflösung der Formation von gestern vorne dran. {v_hinweis}" if v_hinweis else ""))
+    return 0
+
+
+def musterschule_video(args, cfg, geheim, sperr) -> int:
+    """S32 „Pattern School“ (Wunsch Tobias 02.12.2026): taeglich eine Chartformation, wie man sie erkennt und wohin der
+    Kurs laut Lehrbuch meistens geht, dazu unsere echte Trefferquote (Bot-Daten), wenn vorhanden. 30 Folgen."""
+    import html as _h
+    from social import musterschule
+    mc = cfg.get("musterschule") or {}
+    if not mc.get("aktiv", True):
+        return 0
+    folgen_ = musterschule.reihe()
+    stand_p = Path(args.out) / "musterschule_stand.json"
+    try:
+        stand = json.loads(stand_p.read_text())
+    except Exception:
+        stand = {}
+    heute = time.strftime("%Y-%m-%d")
+    if not args.daten and stand.get("datum") == heute:
+        print("Pattern School: heute schon gebaut")
+        return 0
+    n = musterschule.naechste(folgen_, stand.get("erledigt", []))
+    if not n:
+        print("Pattern School: Reihe fertig")
+        if args.senden and not stand.get("fertig_gemeldet"):
+            telegram.text_senden(geheim, "🎓 Pattern School: alle 30 Folgen sind gelaufen. Neue Staffel? Bitte im "
+                                         "Redaktions-Chat sagen.")
+            stand_p.write_text(json.dumps(dict(stand, fertig_gemeldet=True)))
+        return 0
+    tag, f = n
+    morgen = folgen_[tag] if tag < len(folgen_) else None
+    web = args.daten or cfg["daten"]["dir"]
+    s = musterschule.statistik(web, f.get("bot"))
+    ordner = Path(args.out) / f"{time.strftime('%Y%m%d-%H%M')}_musterschule_{f['key']}_video"
+    folgen, tx = musterschule.szenen(f, tag, len(folgen_), s, morgen, ordner / "bilder", cfg)
+    fakten = {"statistik": s or {}, "tag": tag, "gesamt": len(folgen_)}
+    fehler = pruefung.pruefen(tx["zeilen"], {"fakten": fakten, "szenen": tx["zeilen"]}, cfg, sperr)
+    fehler = [e for e in fehler if not e.startswith("zu lang")]   # Lern-Reihe: Laenge regelt die Vorlage
+    if fehler:
+        print("Pattern School: Pruefung", fehler)
+        if args.senden:
+            telegram.text_senden(geheim, f"⚠️ Pattern School {f['name']} NICHT gebaut: {'; '.join(fehler)}")
+        return 1
+    pfad, quelle = musterschule.video(folgen, tx, ordner, cfg, geheim)
+    (ordner / "post_x.txt").write_text(tx["x"], encoding="utf-8")
+    e_ = lambda x: _h.escape(x, quote=False)
+    (ordner / "post_telegram.txt").write_text(
+        f"🎓 <b>Pattern School · Day {tag}/{len(folgen_)}: {e_(f['name'])}</b>\n\n"
+        + "\n".join(e_(z) for z in tx["zeilen"][1:-1]) + "\n\n<i>Not financial advice.</i>", encoding="utf-8")
+    if not args.daten:
+        stand_p.write_text(json.dumps({"datum": heute, "erledigt": stand.get("erledigt", []) + [f["key"]]}))
+    print(f"Pattern School Tag {tag}: {f['name']} · Statistik {'ja' if s else 'nein'} · Stimme {quelle}")
+    if args.senden:
+        vorschlag(args, geheim, cfg, ordner, f"🎓 Pattern School · Tag {tag}/{len(folgen_)}: {f['name']}\n"
+                  f"Echte Trefferquote: {'ja' if s else 'nein (nur Lehrbuch)'} · Stimme: {quelle}")
     return 0
 
 

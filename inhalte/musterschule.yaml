@@ -1,0 +1,340 @@
+# S32 „Pattern School“ (Wunsch Tobias 02.12.2026): taeglich eine Chartformation, wie man sie erkennt und wohin der
+# Kurs laut Lehrbuch meistens geht. 30 Folgen in fester Reihenfolge (oft gesuchte zuerst, hoch/runter im Wechsel).
+# Schema-Koordinaten: x 0-100 (links -> rechts), y 0-100 (unten -> oben). Alles wird als „Schema“ beschriftet.
+#   linie: Kursverlauf | kerzen: [open, high, low, close] (markiert = die letzten N Kerzen sind die Formation)
+#   hilf: Hilfslinien [[x1,y1],[x2,y2],"Beschriftung"] | marken: [x, y, "Text", o|u] (o = darueber, u = darunter)
+#   pfeil: Ende des Lehrbuch-Pfeils [x, y] (Start = letzter Punkt); bei richtung "beide": pfeil_hoch + pfeil_runter
+#   bot: Schluessel im Jahres-Test des Bots (muster.py PATTERNS) -> echte Trefferquote statt nur Lehrbuch
+# Sprechtexte englisch, ohne Zahlen (Zahlen nur aus Bot-Daten), ohne Kauf-/Verkaufsaufforderung.
+folgen:
+  - key: head_shoulders
+    name: Head and Shoulders
+    richtung: down
+    erkennen: "Three peaks after a rally. The middle one, the head, is the highest. Under them: the neckline."
+    lehrbuch: "price usually breaks down through the neckline."
+    warum: "The buyers failed to make a new high. The trend is running out of steam."
+    linie: [[0, 15], [12, 52], [20, 40], [34, 78], [46, 40], [56, 55], [64, 40], [70, 33]]
+    hilf: [[[18, 40], [72, 40], "Neckline"]]
+    marken: [[12, 52, "Left shoulder", o], [34, 78, "Head", o], [56, 55, "Right shoulder", o]]
+    pfeil: [92, 8]
+
+  - key: hammer
+    name: Hammer
+    richtung: up
+    bot: HAMMER
+    erkennen: "After a drop: a small body at the top and a long lower wick, at least twice the body."
+    lehrbuch: "price usually turns up."
+    warum: "Sellers pushed price down hard, and buyers pushed it all the way back."
+    kerzen: [[72, 74, 64, 65], [65, 67, 57, 58], [58, 60, 50, 51], [51, 52, 43, 44], [41, 45, 20, 44]]
+    markiert: 1
+    marken: [[0, 20, "Long lower wick", u]]
+    pfeil: [95, 72]
+
+  - key: bull_flag
+    name: Bull Flag
+    richtung: up
+    erkennen: "A steep move up, the flagpole. Then a small channel drifting down, the flag."
+    lehrbuch: "price usually breaks out of the flag and continues up."
+    warum: "The pause is just profit taking. The buyers are still in control."
+    linie: [[0, 10], [22, 70], [30, 61], [36, 66], [44, 57], [50, 61], [56, 53], [60, 57], [64, 62]]
+    hilf: [[[22, 70], [62, 58], ""], [[28, 61], [64, 50], ""]]
+    marken: [[4, 45, "Flagpole", o], [44, 50, "Flag", u]]
+    pfeil: [92, 95]
+
+  - key: double_top
+    name: Double Top
+    richtung: down
+    bot: DOUBLE_TOP
+    erkennen: "Two peaks at about the same height, the famous M. Between them, a low: the neckline."
+    lehrbuch: "price usually falls once the neckline breaks."
+    warum: "Buyers tried twice and failed twice at the same level."
+    linie: [[0, 15], [20, 72], [34, 48], [50, 72], [62, 48], [68, 40]]
+    hilf: [[[28, 48], [70, 48], "Neckline"]]
+    marken: [[20, 72, "Top 1", o], [50, 72, "Top 2", o]]
+    pfeil: [90, 12]
+
+  - key: cup_handle
+    name: Cup and Handle
+    richtung: up
+    erkennen: "A round U-shaped bottom, the cup. Then a small dip on the right side, the handle."
+    lehrbuch: "price usually breaks above the rim and continues up."
+    warum: "The slow, round bottom shows sellers getting tired."
+    linie: [[0, 75], [8, 55], [16, 40], [26, 31], [36, 31], [46, 44], [54, 62], [58, 75], [63, 68], [67, 64], [71, 70], [75, 79]]
+    hilf: [[[0, 76], [76, 76], "Rim", o]]
+    marken: [[31, 31, "Cup", u], [65, 64, "Handle", u]]
+    pfeil: [94, 97]
+
+  - key: shooting_star
+    name: Shooting Star
+    richtung: down
+    bot: SHOOTING_STAR
+    erkennen: "After a rally: a small body at the bottom and a long upper wick."
+    lehrbuch: "price usually turns down."
+    warum: "Buyers pushed price up, and sellers slammed it right back."
+    kerzen: [[30, 38, 28, 36], [36, 44, 34, 42], [42, 50, 40, 48], [48, 56, 46, 54], [55, 82, 52, 53]]
+    markiert: 1
+    marken: [[0, 82, "Long upper wick", o]]
+    pfeil: [95, 25]
+
+  - key: ascending_triangle
+    name: Ascending Triangle
+    richtung: up
+    erkennen: "A flat ceiling on top. Below it, higher and higher lows."
+    lehrbuch: "price usually breaks out above the ceiling."
+    warum: "Buyers step in earlier every time, until the sellers at the top run out."
+    linie: [[0, 20], [14, 70], [24, 39], [36, 70], [44, 49], [54, 70], [60, 58], [66, 70], [70, 78]]
+    hilf: [[[10, 70], [70, 70], "Resistance", o], [[20, 36], [64, 60], "Higher lows", u]]
+    pfeil: [92, 97]
+
+  - key: double_bottom
+    name: Double Bottom
+    richtung: up
+    bot: DOUBLE_BOTTOM
+    erkennen: "Two lows at about the same level, the famous W. Between them, a high: the neckline."
+    lehrbuch: "price usually rises once the neckline breaks."
+    warum: "Sellers tried twice to break lower and failed twice."
+    linie: [[0, 85], [20, 28], [34, 52], [50, 28], [62, 52], [68, 60]]
+    hilf: [[[28, 52], [70, 52], "Neckline", o]]
+    marken: [[20, 28, "Bottom 1", u], [50, 28, "Bottom 2", u]]
+    pfeil: [90, 88]
+
+  - key: rising_wedge
+    name: Rising Wedge
+    richtung: down
+    erkennen: "Price climbs, but the swings get smaller. Two rising lines that squeeze together."
+    lehrbuch: "price usually breaks down out of the wedge."
+    warum: "Each push higher is weaker than the one before."
+    linie: [[0, 15], [12, 45], [20, 35], [32, 55], [40, 48], [50, 64], [56, 58], [62, 70], [66, 64], [70, 56]]
+    hilf: [[[12, 45], [66, 72], ""], [[20, 35], [68, 65], ""]]
+    marken: [[40, 74, "Rising wedge", o]]
+    pfeil: [90, 18]
+
+  - key: bull_engulf
+    name: Bullish Engulfing
+    richtung: up
+    bot: BULL_ENGULF
+    erkennen: "After a drop: a big green candle that completely swallows the red one before it."
+    lehrbuch: "price usually turns up."
+    warum: "In one candle, buyers wiped out everything the sellers did."
+    kerzen: [[72, 74, 64, 65], [65, 67, 57, 58], [58, 60, 50, 51], [50, 51, 44, 45], [44, 53, 43, 52]]
+    markiert: 2
+    pfeil: [95, 78]
+
+  - key: inv_head_shoulders
+    name: Inverse Head and Shoulders
+    richtung: up
+    erkennen: "Three lows after a drop. The middle one, the head, is the lowest. Above them: the neckline."
+    lehrbuch: "price usually breaks up through the neckline."
+    warum: "The sellers failed to make a new low. The downtrend is losing power."
+    linie: [[0, 85], [12, 48], [20, 60], [34, 22], [46, 60], [56, 45], [64, 60], [70, 67]]
+    hilf: [[[18, 60], [72, 60], "Neckline", o]]
+    marken: [[12, 48, "Left shoulder", u], [34, 22, "Head", u], [56, 45, "Right shoulder", u]]
+    pfeil: [92, 92]
+
+  - key: bear_flag
+    name: Bear Flag
+    richtung: down
+    erkennen: "A steep drop, the flagpole. Then a small channel drifting up, the flag."
+    lehrbuch: "price usually breaks down out of the flag and keeps falling."
+    warum: "The bounce is weak. The sellers are still in control."
+    linie: [[0, 90], [22, 30], [30, 39], [36, 34], [44, 43], [50, 39], [56, 47], [60, 43], [64, 38]]
+    hilf: [[[22, 30], [62, 42], ""], [[28, 39], [64, 50], ""]]
+    marken: [[4, 55, "Flagpole", u], [44, 50, "Flag", o]]
+    pfeil: [92, 6]
+
+  - key: morning_star
+    name: Morning Star
+    richtung: up
+    bot: MORNING_STAR
+    erkennen: "Three candles after a drop: a big red one, a tiny pause, then a big green one."
+    lehrbuch: "price usually turns up."
+    warum: "Selling stops, the market hesitates, then buyers take over."
+    kerzen: [[75, 77, 66, 67], [67, 69, 58, 59], [59, 60, 44, 45], [42, 45, 38, 41], [42, 58, 41, 57]]
+    markiert: 3
+    pfeil: [95, 82]
+
+  - key: descending_triangle
+    name: Descending Triangle
+    richtung: down
+    erkennen: "A flat floor at the bottom. Above it, lower and lower highs."
+    lehrbuch: "price usually breaks down through the floor."
+    warum: "Sellers get more aggressive every time, until the buyers at the floor give up."
+    linie: [[0, 80], [14, 30], [24, 61], [36, 30], [44, 51], [54, 30], [60, 42], [66, 30], [70, 22]]
+    hilf: [[[10, 30], [70, 30], "Support", u], [[20, 64], [64, 40], "Lower highs", o]]
+    pfeil: [92, 3]
+
+  - key: falling_wedge
+    name: Falling Wedge
+    richtung: up
+    erkennen: "Price falls, but the swings get smaller. Two falling lines that squeeze together."
+    lehrbuch: "price usually breaks up out of the wedge."
+    warum: "Each push lower is weaker than the one before."
+    linie: [[0, 85], [12, 55], [20, 65], [32, 45], [40, 52], [50, 36], [56, 42], [62, 30], [66, 36], [70, 44]]
+    hilf: [[[12, 55], [66, 28], ""], [[20, 65], [68, 35], ""]]
+    marken: [[40, 26, "Falling wedge", u]]
+    pfeil: [90, 82]
+
+  - key: evening_star
+    name: Evening Star
+    richtung: down
+    bot: EVENING_STAR
+    erkennen: "Three candles after a rally: a big green one, a tiny pause, then a big red one."
+    lehrbuch: "price usually turns down."
+    warum: "Buying stops, the market hesitates, then sellers take over."
+    kerzen: [[25, 34, 23, 33], [33, 42, 31, 41], [41, 56, 40, 55], [58, 62, 55, 59], [58, 59, 42, 43]]
+    markiert: 3
+    pfeil: [95, 18]
+
+  - key: symmetrical_triangle
+    name: Symmetrical Triangle
+    richtung: beide
+    erkennen: "Lower highs and higher lows. Two lines that squeeze price into a point."
+    lehrbuch: "the breakout usually follows the trend that came before. Up after a rally, down after a drop."
+    warum: "Buyers and sellers are in balance, until one side wins."
+    linie: [[0, 30], [10, 80], [20, 30], [32, 70], [42, 40], [52, 62], [60, 47], [66, 56], [70, 52]]
+    hilf: [[[10, 80], [70, 54], ""], [[20, 30], [70, 50], ""]]
+    pfeil_hoch: [92, 85]
+    pfeil_runter: [92, 18]
+
+  - key: bear_engulf
+    name: Bearish Engulfing
+    richtung: down
+    bot: BEAR_ENGULF
+    erkennen: "After a rally: a big red candle that completely swallows the green one before it."
+    lehrbuch: "price usually turns down."
+    warum: "In one candle, sellers wiped out everything the buyers did."
+    kerzen: [[28, 36, 26, 35], [35, 43, 33, 42], [42, 50, 40, 49], [49, 56, 48, 55], [56, 57, 47, 48]]
+    markiert: 2
+    pfeil: [95, 22]
+
+  - key: triple_bottom
+    name: Triple Bottom
+    richtung: up
+    erkennen: "Three lows at about the same level. Above them: the neckline."
+    lehrbuch: "price usually rises once the neckline breaks."
+    warum: "Sellers hit the same floor three times and could not break it."
+    linie: [[0, 85], [14, 28], [26, 50], [38, 28], [50, 50], [62, 28], [72, 50], [76, 58]]
+    hilf: [[[20, 50], [78, 50], "Neckline", o]]
+    marken: [[14, 28, "1", u], [38, 28, "2", u], [62, 28, "3", u]]
+    pfeil: [93, 90]
+
+  - key: three_soldiers
+    name: Three White Soldiers
+    richtung: up
+    bot: THREE_SOLDIERS
+    erkennen: "After a drop: three strong green candles in a row, each closing higher."
+    lehrbuch: "price usually keeps rising."
+    warum: "Three days of steady buying show the trend has turned."
+    kerzen: [[60, 62, 52, 53], [53, 55, 46, 47], [47, 48, 40, 41], [42, 52, 41, 51], [50, 61, 49, 60], [59, 70, 58, 69]]
+    markiert: 3
+    pfeil: [95, 92]
+
+  - key: triple_top
+    name: Triple Top
+    richtung: down
+    erkennen: "Three peaks at about the same height. Below them: the neckline."
+    lehrbuch: "price usually falls once the neckline breaks."
+    warum: "Buyers hit the same ceiling three times and could not break it."
+    linie: [[0, 15], [14, 72], [26, 50], [38, 72], [50, 50], [62, 72], [72, 50], [76, 42]]
+    hilf: [[[20, 50], [78, 50], "Neckline"]]
+    marken: [[14, 72, "1", o], [38, 72, "2", o], [62, 72, "3", o]]
+    pfeil: [93, 10]
+
+  - key: range_breakout
+    name: Range Breakout
+    richtung: up
+    bot: BREAKOUT
+    erkennen: "Price moves sideways between a ceiling and a floor. Then it closes above the ceiling."
+    lehrbuch: "price usually keeps going up after the breakout."
+    warum: "The sellers at the ceiling are gone, so the path up is open."
+    linie: [[0, 20], [10, 45], [16, 60], [24, 46], [32, 60], [40, 46], [48, 60], [56, 46], [64, 60], [70, 72]]
+    hilf: [[[18, 60], [68, 60], "Ceiling", o], [[18, 46], [68, 46], "Floor", u]]
+    pfeil: [92, 95]
+
+  - key: bull_pennant
+    name: Bull Pennant
+    richtung: up
+    erkennen: "A steep move up, then a tiny triangle where price squeezes together."
+    lehrbuch: "price usually breaks out of the pennant and continues up."
+    warum: "The market just catches its breath before the next leg."
+    linie: [[0, 10], [24, 70], [30, 58], [36, 67], [42, 60], [48, 65], [52, 61], [56, 64], [60, 70]]
+    hilf: [[[24, 70], [58, 63], ""], [[30, 58], [58, 62], ""]]
+    marken: [[5, 45, "Pole", o], [42, 56, "Pennant", u]]
+    pfeil: [90, 96]
+
+  - key: three_crows
+    name: Three Black Crows
+    richtung: down
+    bot: THREE_CROWS
+    erkennen: "After a rally: three strong red candles in a row, each closing lower."
+    lehrbuch: "price usually keeps falling."
+    warum: "Three days of steady selling show the trend has turned."
+    kerzen: [[40, 48, 38, 47], [47, 54, 45, 53], [53, 60, 52, 59], [58, 59, 48, 49], [50, 51, 39, 40], [41, 42, 30, 31]]
+    markiert: 3
+    pfeil: [95, 8]
+
+  - key: rounding_bottom
+    name: Rounding Bottom
+    richtung: up
+    erkennen: "A long, slow, round bottom, like a saucer. No sharp lows."
+    lehrbuch: "price usually rises once it clears the left side."
+    warum: "Sellers fade out slowly, and buyers come back step by step."
+    linie: [[0, 80], [8, 62], [16, 48], [26, 38], [36, 33], [46, 33], [56, 38], [64, 48], [70, 62], [75, 76]]
+    hilf: [[[14, 72], [76, 72], "Resistance", o]]
+    marken: [[41, 33, "Saucer", u]]
+    pfeil: [93, 94]
+
+  - key: range_breakdown
+    name: Range Breakdown
+    richtung: down
+    bot: BREAKDOWN
+    erkennen: "Price moves sideways between a ceiling and a floor. Then it closes below the floor."
+    lehrbuch: "price usually keeps falling after the breakdown."
+    warum: "The buyers at the floor are gone, so the path down is open."
+    linie: [[0, 80], [10, 55], [16, 40], [24, 54], [32, 40], [40, 54], [48, 40], [56, 54], [64, 40], [70, 28]]
+    hilf: [[[18, 54], [68, 54], "Ceiling", o], [[18, 40], [68, 40], "Floor", u]]
+    pfeil: [92, 5]
+
+  - key: inverted_hammer
+    name: Inverted Hammer
+    richtung: up
+    erkennen: "After a drop: a small body at the bottom and a long upper wick."
+    lehrbuch: "price often turns up, if the next candle confirms it."
+    warum: "Buyers showed up for the first time. Now they need to follow through."
+    kerzen: [[72, 74, 64, 65], [65, 67, 57, 58], [58, 60, 50, 51], [51, 52, 44, 45], [44, 66, 43, 46]]
+    markiert: 1
+    marken: [[0, 66, "Long upper wick", o]]
+    pfeil: [95, 74]
+
+  - key: hanging_man
+    name: Hanging Man
+    richtung: down
+    erkennen: "After a rally: it looks like a hammer, small body on top, long lower wick. But at the top."
+    lehrbuch: "price often turns down, if the next candle confirms it."
+    warum: "Sellers showed up for the first time. Buyers barely saved the candle."
+    kerzen: [[28, 36, 27, 35], [35, 43, 34, 42], [42, 50, 41, 49], [49, 57, 48, 56], [58, 59, 36, 56]]
+    markiert: 1
+    marken: [[0, 36, "Long lower wick", u]]
+    pfeil: [95, 24]
+
+  - key: doji
+    name: Doji
+    richtung: beide
+    erkennen: "Open and close at almost the same price. A cross with no real body."
+    lehrbuch: "a doji means indecision. After a strong trend, it can warn of a turn."
+    warum: "Neither buyers nor sellers won this candle."
+    kerzen: [[30, 38, 28, 37], [37, 45, 35, 44], [44, 52, 42, 51], [51, 59, 49, 58], [58.4, 66, 51, 58.8]]
+    markiert: 1
+    pfeil_hoch: [95, 88]
+    pfeil_runter: [95, 30]
+
+  - key: bear_pennant
+    name: Bear Pennant
+    richtung: down
+    erkennen: "A steep drop, then a tiny triangle where price squeezes together."
+    lehrbuch: "price usually breaks down out of the pennant and keeps falling."
+    warum: "The market just catches its breath before the next leg down."
+    linie: [[0, 90], [24, 30], [30, 42], [36, 33], [42, 40], [48, 35], [52, 39], [56, 36], [60, 30]]
+    hilf: [[[24, 30], [58, 37], ""], [[30, 42], [58, 38], ""]]
+    marken: [[5, 55, "Pole", u], [42, 44, "Pennant", o]]
+    pfeil: [90, 4]
