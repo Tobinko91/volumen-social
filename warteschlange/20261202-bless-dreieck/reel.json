@@ -1,0 +1,56 @@
+{
+ "thema": "bless-dreieck",
+ "live": {
+  "base": "BLESS",
+  "abbruch": {
+   "preis_unter": 0.016
+  }
+ },
+ "frage": {
+  "name": "$BLESS"
+ },
+ "schluss_frage": "breakout or fakeout?",
+ "szenen": [
+  {
+   "bild": "szene_0.png",
+   "chart": {
+    "base": "BLESS",
+    "intervall": "1h",
+    "anzahl": 72,
+    "titel": "BLESS \u00b7 1h \u00b7 live",
+    "box": [
+     40,
+     470,
+     1040,
+     1560
+    ]
+   },
+   "text": "BLESS is breaking out. Now at {preis}.",
+   "text_ohne": "BLESS is breaking out."
+  },
+  {
+   "bild": "szene_1.png",
+   "text": "The pattern: a symmetrical triangle. Lower highs, higher lows. Price gets squeezed tighter and tighter, until it breaks out to one side."
+  },
+  {
+   "bild": "szene_2.png",
+   "chart": {
+    "base": "BLESS",
+    "intervall": "4h",
+    "anzahl": 110,
+    "titel": "BLESS \u00b7 4h",
+    "box": [
+     40,
+     470,
+     1040,
+     1560
+    ]
+   },
+   "text": "For almost three weeks BLESS moved inside this triangle. Today it broke above the upper line."
+  },
+  {
+   "bild": "szene_3.png",
+   "text": "Our view: the breakout is here, and we expect BLESS to rise. We'll see."
+  }
+ ]
+}
