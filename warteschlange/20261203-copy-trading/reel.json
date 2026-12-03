@@ -1,0 +1,36 @@
+{
+ "thema": "nacht",
+ "ruhig": true,
+ "untertitel": true,
+ "schluss_frage": "would you copy a trader? Yes or no?",
+ "szenen": [
+  {
+   "bild": "01_haken.png",
+   "text": "What if you could copy a trader's moves, automatically?"
+  },
+  {
+   "bild": "02_ablauf.png",
+   "text": "That's copy trading. The trader opens a position, and your account opens the same one, scaled to your budget. The trader closes, you close. The trader only gets a share when you profit."
+  },
+  {
+   "bild": "03_portfolio.png",
+   "text": "This is our copy portfolio on Bitunix. It's called AltcoinTrading."
+  },
+  {
+   "bild": "04_regeln.png",
+   "text": "Our rules: five to ten x leverage, half a percent to two percent risk per trade, and never more than three open trades."
+  },
+  {
+   "bild": "05_bilanz.png",
+   "text": "The last thirty days: plus twenty nine point six percent. A win rate of fifty three percent. Yes, with losing trades too. Max drawdown under two percent."
+  },
+  {
+   "bild": "06_folgen.png",
+   "text": "How to copy us: open Bitunix, tap Copy Trading, search AltcoinTrading, tap Copy and set your amount."
+  },
+  {
+   "bild": "07_code.png",
+   "text": "Sign up with our code and get twenty percent off futures fees. Every trade is in our Telegram. And if you're a trader with a track record: we're looking for callers. DM us."
+  }
+ ]
+}
