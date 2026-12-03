@@ -147,7 +147,8 @@ NAMEN = {"markt": "Markt (Bild)", "markt_video": "Markt (Video)", "news": "News"
          "formationich_video": "Formation (Stimme Tobias)",
          "liquiditaet": "Liquiditaet Top/Flop", "liquiditaet_video": "Liquiditaet (Video)",
          "liqmap": "Liquidity Map (Karussell)", "liqmap_video": "Liquidity Map (Video)",
-         "signallab": "Signal Lab (Woche)", "musterschule_video": "Pattern School (Video)"}
+         "signallab": "Signal Lab (Woche)", "musterschule_video": "Pattern School (Video)",
+         "copytrades": "Copy Trading (Closed today)"}
 
 
 def auswerten(protokoll: list[dict], x: dict, ig: dict) -> dict:

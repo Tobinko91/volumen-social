@@ -46,3 +46,6 @@ Arbeite als kritischer Redaktionschef: Schwächen offen ansprechen, begründen, 
 - Nur lizenzfreie Musik und eigene Grafiken. Öffentlich posten erst nach Freigabe durch Tobias.
   Ausnahme (Entscheidung Tobias 01.11.2026): Freigabe-Tor `social/autopost.py` für Routine-Formate nach 14 sauberen
   Tagen; News und Eilmeldungen bleiben immer manuell. Das Tor nie lockern, ohne dass Tobias es entscheidet.
+- Copy Trading / Bitunix-Werbung (Entscheidung Tobias 03.12.2026, `social/copytrades.py`): immer „#ad · Bitunix partner“
+  und „Not available in the US & Canada“, Fokus ausserhalb USA/Kanada, nur Gewinner-Trades (Tobias), NIE auf TikTok
+  (Branded-Content-Verbot fuer Krypto/Trading-Plattformen), immer mit Freigabe (nie Freigabe-Tor).
