@@ -109,7 +109,7 @@ zeitplan:                    # S31 (Tobias 02.11.2026): einmal freigeben, jeder 
     instagram: "18:00"       # 12:00 ET
     tiktok: "19:00"          # 13:00 ET
     youtube: "20:00"         # 14:00 ET
-  sofort_formate: [news, redaktion, redaktion_video]   # News, Eilmeldungen, Beitraege aus dem Redaktions-Chat: ueberall sofort
+  sofort_formate: [news, redaktion, redaktion_video, copytrades]   # copytrades: Europa/Asien, nicht US-Zeit   # News, Eilmeldungen, Beitraege aus dem Redaktions-Chat: ueberall sofort
   nur_video: [tiktok]        # bei „Alle Kanäle“: TikTok nur Videos und Bilderserien (einzelner Knopf geht immer)
 
 youtube:
@@ -187,6 +187,15 @@ unlocks:                     # S22 Unlock-Posts + S26 Nachfolge-Reels (Wunsch To
 lehrbuch:
   aktiv: true
   reihe: [double_top, range_breakdown, double_bottom, three_white_soldiers]
+
+# S33 Copy Trading „Closed today“ (Wunsch Tobias 03.12.2026): Screenshots an den Redaktions-Bot, 17:30 Reel.
+# Nur Gewinner (Entscheidung Tobias), immer #ad, nie TikTok, nur mit Freigabe. Fokus ausserhalb USA/Kanada.
+copytrades:
+  aktiv: true
+  portfolio: AltcoinTrading
+  code: AltcoinCopyWhales
+  telegram: t.me/altcoin_trading
+  rabatt: "20% off futures fees, 10% off spot"
 
 # S32 „Pattern School“ (Wunsch Tobias 02.12.2026): taeglich 13:00 eine Chartformation (30 Folgen, inhalte/musterschule.yaml).
 # Echte Trefferquote aus muster_des_tages.json -> statistik_alle (Wunsch an den Bot), sonst nur Lehrbuch.
