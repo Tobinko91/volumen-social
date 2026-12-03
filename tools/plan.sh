@@ -3,6 +3,7 @@
 # Laeuft per cron um :00 und :30. Zeiten in deutscher Zeit, Ruhe von 22 bis 7 Uhr.
 # Seit 27.10.2026 auf das englischsprachige Publikum (USA) ausgerichtet. Seit 1.11.2026 US-Winterzeit:
 # Abstand zur US-Ostkueste 6 Std. (bis 8.3.2027; danach 5 Std., dann alles eine Stunde frueher). In Klammern ET:
+#   13:00 Pattern School: eine Chartformation pro Tag (7:00 ET, Vorschlag an Tobias, Posten zur US-Zeit)
 #   14:30 Lern-Reel + Video „Why did it move?“ (8:30 ET; seit 08.11. statt Markt-Bild)
 #   News nur noch als Eilmeldung ueber live.sh (seit 08.11., feste News-Zeiten brachten Ø 8 Aufrufe)
 #   16:00 Coin-Check (10:00 ET)
@@ -62,6 +63,7 @@ case "$SLOT" in
   14:30) lauf wissen; lauf warum; lauf liqmap ;;   # + S28 Liquidity Map (09.11.)   # 08.11.2026 Wochenbericht: Markt-Bild (Ø 2 Aufrufe) raus, zweites Lern-Reel rein
   # 08.11.2026: News nur noch als Eilmeldung (live.sh, alle 10 Min.), keine festen News-Zeiten mehr (Ø 8 Aufrufe)
   18:30) lauf warum --richtung runter ;;   # größter Verlierer: „Why did X drop?“ (Wunsch Tobias 04.11.2026)
+  13:00) lauf musterschule ;;   # S32 Pattern School, 30 Formationen in 30 Tagen (Wunsch Tobias 02.12.2026)
   16:00) lauf coincheck ;;
   19:00) lauf wal ;;
   21:30) lauf wissen; { [ "$(date +%u)" = "4" ] && lauf lehrbuch; } || lauf formation; sudo -u redaktion env $UMGEBUNG python3 tools/offen.py --senden ;;   # + S27 Formation des Tages (09.11.); donnerstags S29 „The textbook is WRONG“ statt S27 (10.11.)
