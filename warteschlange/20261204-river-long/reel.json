@@ -1,0 +1,54 @@
+{
+ "thema": "river-long",
+ "frage": {
+  "name": "$RIVER"
+ },
+ "szenen": [
+  {
+   "bild": "szene_0.png",
+   "chart": {
+    "base": "RIVER",
+    "intervall": "1h",
+    "anzahl": 168,
+    "titel": "RIVER \u00b7 1h \u00b7 last 7 days \u00b7 live",
+    "box": [
+     40,
+     470,
+     1040,
+     1560
+    ]
+   },
+   "text": "We just opened a long on RIVER. Here is why. Over the last week, RIVER moved {chg}.",
+   "text_ohne": "We just opened a long on RIVER. Here is why."
+  },
+  {
+   "bild": "szene_1.png",
+   "chart": {
+    "base": "RIVER",
+    "intervall": "15m",
+    "anzahl": 192,
+    "titel": "RIVER \u00b7 15m \u00b7 last 2 days \u00b7 live",
+    "box": [
+     40,
+     470,
+     1040,
+     1560
+    ]
+   },
+   "text": "For days now, RIVER has spiked up around the same hours, and then got sold off again. The top of these spikes: {hoch}.",
+   "text_ohne": "For days now, RIVER has spiked up around the same hours, and then got sold off again."
+  },
+  {
+   "bild": "szene_schema.png",
+   "text": "To us, that looks like a shakeout. Every spike lures in new longs, every dump throws them out. That is often what happens before the real move."
+  },
+  {
+   "bild": "szene_3.png",
+   "text": "Our view: we think RIVER is loading up for a very strong pump. We'll see. Disclosure: we are long RIVER ourselves."
+  },
+  {
+   "bild": "szene_4.png",
+   "text": "Want our trades as they happen? Join our Telegram group. The link is in the description."
+  }
+ ]
+}
