@@ -106,11 +106,14 @@ class KnopfTest(unittest.TestCase):
                 self.assertIn("reply_markup", gesendet[-1])   # lange Liste: Knoepfe an der letzten Nachricht
                 datum = folgen.heute()
                 stand = folgen.stand_laden(Path(d) / "folgen_stand.json")
-                self.assertEqual(len(stand["heute"][datum]["x"]), 10)
+                # X-Sicher-Modus (05.12.2026): kein X-Knopf, 5 X-Konten stehen bei den Hand-Konten
+                self.assertEqual(len(stand["heute"][datum]["x"]), 0)
+                self.assertEqual(sum(1 for k in stand["heute"][datum]["andere"] if k.startswith("x:")), 5)
+                self.assertNotIn("allen", json.dumps(gesendet[-1]))
                 self.assertIn("erledigt", freigabe.folge_knopf({}, "ok", datum))
                 stand = folgen.stand_laden(Path(d) / "folgen_stand.json")
-                self.assertEqual(len(stand["erledigt"]), 12)   # je 5 Instagram, TikTok + 2 YouTube (06.11.2026)
-                self.assertIn("X-Schlüssel fehlen", freigabe.folge_knopf({}, "x", datum))
+                self.assertEqual(len(stand["erledigt"]), 17)   # 5 X + je 5 Instagram, TikTok + 2 YouTube
+                self.assertIn("schon erledigt", freigabe.folge_knopf({}, "x", datum))
                 self.assertIn("zu alt", freigabe.folge_knopf({}, "x", "2020-01-01"))
             finally:
                 os.environ.pop("SOCIAL_AUSGABE")
