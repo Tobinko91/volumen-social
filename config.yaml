@@ -18,7 +18,7 @@ autopost:                    # Freigabe-Tor (Entscheidung Tobias 01.11.2026), De
 
 kommentare:                  # Kommentar-Assistent (Punkt D): 15:30 + 20:30 Vorschlaege an Tobias, er postet selbst
   aktiv: true
-  anzahl: 8                  # Vorschlaege je Lauf, 2 Laeufe = 16 (Regel: hoechstens ca. 20 Kommentare am Tag; 06.11.: 5 -> 8)
+  anzahl: 2                  # Vorschlaege je Lauf, 2 Laeufe = 4. X-Sicher-Modus seit 05.12.2026 (vorher 8; Sperre 04.12.)
   eigenes_konto: whalesqueeze   # fuer die Kommentar-Bilanz (eigene Antworten auf X, sonntags 18:30)
   stunden: 3                 # nur Posts der letzten 3 Std. (Kommentare in der ersten Stunde werden am meisten gesehen)
   max_posts: 30              # gelesene Posts je X-Suche (ca. 0,005 $ je Post)
@@ -31,7 +31,7 @@ schnellantwort:               # Wunsch Tobias 12.11.2026: Antwort-Vorschlag Minu
   konten: [KobeissiLetter, WatcherGuru, lookonchain, BitcoinMagazine, unusual_whales]   # wenige, grosse Konten (Kosten)
   minuten: 15                # nur ganz frische Posts
   max_posts: 10              # gelesene Posts je Suche (ca. 0,005 $ je Post)
-  max_pro_tag: 12            # zusammen mit den 16 Kommentaren der Liste bleibt es bei etwa 20-25 am Tag
+  max_pro_tag: 4             # X-Sicher-Modus 05.12.2026: mit den 4 der Liste hoechstens 8 Antworten am Tag (vorher 12)
   min_likes: 0
   ruhe: [23, 7]              # keine Vorschlaege nachts (deutsche Zeit)
 
@@ -40,7 +40,8 @@ eil_x:                       # 25.11.2026 Tobias: BREAKING/JUST IN der Schnell-A
   max_pro_tag: 6
 
 folgen:                      # Folge-Liste (tools/folgen.py, 16:30 an Tobias; Wunsch 31.10.2026)
-  x_pro_tag: 10              # X per Knopf (ca. 0,025 $ je Konto); X verbietet nur massenhaftes Folgen
+  x_pro_tag: 5               # X-Sicher-Modus 05.12.2026 (vorher 10)
+  x_per_api: false           # 04.12.2026 X-Sperre: kein automatisches Folgen mehr, Tobias folgt selbst in der App
   andere_pro_tag: 5          # (alt) Instagram/TikTok/YouTube zusammen, wenn je_plattform fehlt
   je_plattform: {instagram: 5, tiktok: 5, youtube: 2}   # Konten zum Folgen/Kommentieren (06.11.: weniger, dafuer ohne Wiederholung)
   sperr_tage: 7              # 06.11.2026 Tobias: kein Konto/Link vor Ablauf von 7 Tagen erneut zeigen
