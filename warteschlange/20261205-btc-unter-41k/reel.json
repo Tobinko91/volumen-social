@@ -1,0 +1,62 @@
+{
+ "thema": "btc-41k",
+ "frage": {
+  "name": "$BTC"
+ },
+ "szenen": [
+  {
+   "bild": "szene_0.png",
+   "chart": {
+    "base": "BTC",
+    "intervall": "1d",
+    "anzahl": 31,
+    "titel": "BTC \u00b7 1D \u00b7 last 30 days \u00b7 live",
+    "box": [
+     40,
+     470,
+     1040,
+     1560
+    ]
+   },
+   "text": "Breaking: Bitcoin just fell below forty one thousand dollars, for the first time since January 2024. In thirty days it moved {chg}.",
+   "text_ohne": "Breaking: Bitcoin just fell below forty one thousand dollars, for the first time since January 2024."
+  },
+  {
+   "bild": "szene_1.png",
+   "chart": {
+    "base": "BTC",
+    "intervall": "4h",
+    "anzahl": 70,
+    "titel": "BTC \u00b7 4h \u00b7 since Nov 24 \u00b7 live",
+    "box": [
+     40,
+     760,
+     1040,
+     1600
+    ]
+   },
+   "text": "On November 24th, with Bitcoin just under sixty thousand, we said: prices down to forty thousand are coming. Here we are."
+  },
+  {
+   "bild": "szene_2.png",
+   "chart": {
+    "base": "BTC",
+    "intervall": "1w",
+    "anzahl": 150,
+    "titel": "BTC \u00b7 1W \u00b7 live",
+    "box": [
+     40,
+     470,
+     1040,
+     1560
+    ]
+   },
+   "text": "On the weekly chart, Bitcoin is back where it was in early 2024. That is {vom_hoch} from the top.",
+   "text_ohne": "On the weekly chart, Bitcoin is back where it was in early 2024."
+  },
+  {
+   "bild": "szene_3.png",
+   "text": "And what now? Our view: this is not the bottom yet. We expect it in the first quarter of 2027, between thirty five and forty five thousand dollars. We'll see."
+  }
+ ]
+}

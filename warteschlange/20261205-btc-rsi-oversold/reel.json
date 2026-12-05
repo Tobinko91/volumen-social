@@ -1,0 +1,52 @@
+{
+ "thema": "btc-rsi",
+ "frage": {
+  "name": "$BTC"
+ },
+ "szenen": [
+  {
+   "bild": "szene_0.png",
+   "chart": {
+    "base": "BTC",
+    "intervall": "1d",
+    "anzahl": 120,
+    "rsi": true,
+    "titel": "BTC \u00b7 1D \u00b7 daily RSI \u00b7 live",
+    "box": [
+     40,
+     470,
+     1040,
+     1560
+    ]
+   },
+   "text": "Breaking: Bitcoin's daily RSI just dropped to {rsi}. That is the most oversold level since November 2018.",
+   "text_ohne": "Breaking: Bitcoin's daily RSI just dropped to its most oversold level since November 2018."
+  },
+  {
+   "bild": "szene_rsi.png",
+   "text": "RSI measures how fast price is falling. Below thirty is oversold. Below fifteen almost never happens."
+  },
+  {
+   "bild": "szene_2.png",
+   "chart": {
+    "base": "BTC",
+    "intervall": "1w",
+    "anzahl": 120,
+    "rsi": true,
+    "titel": "BTC \u00b7 1W \u00b7 live",
+    "box": [
+     40,
+     470,
+     1040,
+     1560
+    ]
+   },
+   "text": "On the weekly chart, Bitcoin is now {vom_hoch} below its high. Sellers have been in full control.",
+   "text_ohne": "On the weekly chart, sellers have been in full control."
+  },
+  {
+   "bild": "szene_3.png",
+   "text": "But careful: oversold can get even more oversold. Our view stays the same: the bottom comes in the first quarter of 2027, between thirty five and forty five thousand dollars. We'll see."
+  }
+ ]
+}
