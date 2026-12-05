@@ -37,10 +37,25 @@ class NichtEingerichtet(Exception):
     pass
 
 
+def x_gesperrt() -> bool:
+    """05.12.2026: @WhaleSqueeze von X gesperrt (Nur-Lese-Modus). Dann keinerlei X-Aufrufe, bis Tobias es freigibt."""
+    import os
+    import sys
+    if os.environ.get("SOCIAL_X_GESPERRT") is not None:
+        return os.environ["SOCIAL_X_GESPERRT"] == "1"
+    if "unittest" in sys.modules:   # Testlauf: unabhaengig vom echten Schalter in config.yaml
+        return False
+    try:
+        return bool((_cfg().get("x") or {}).get("gesperrt"))
+    except Exception:
+        return False
+
+
 def verfuegbar(geheim: dict) -> dict[str, bool]:
     return {
         "telegram": bool(geheim.get("telegram_token") and geheim.get("telegram_kanal")),
-        "x": all(geheim.get(k) for k in ("x_api_key", "x_api_secret", "x_access_token", "x_access_secret")),
+        "x": all(geheim.get(k) for k in ("x_api_key", "x_api_secret", "x_access_token", "x_access_secret"))
+             and not x_gesperrt(),
         "instagram": bool(geheim.get("instagram_token")),
         "tiktok": all(geheim.get(k) for k in ("tiktok_client_key", "tiktok_client_secret", "tiktok_refresh_token")),
         "youtube": all(geheim.get(k) for k in ("youtube_client_id", "youtube_client_secret", "youtube_refresh_token")),

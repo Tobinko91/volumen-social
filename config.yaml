@@ -26,6 +26,10 @@ kommentare:                  # Kommentar-Assistent (Punkt D): 15:30 + 20:30 Vors
            rektcapital, CryptoMichNL, spotonchain, glassnode, cryptoquant_com, CoinBureau, tier10k,
            WuBlockchain, santimentfeed, AltcoinDaily, BitcoinMagazine, unusual_whales, DeItaone]   # 06.11.: +6 fuer 8 je Lauf
 
+x:                           # 05.12.2026: @WhaleSqueeze von X dauerhaft im Nur-Lese-Modus, Einspruch laeuft.
+  gesperrt: true             # true = keine X-Aufrufe (Posten, Folgen, Lesen, Kommentar-/Schnell-Antwort-Vorschlaege).
+                             # Erst nach Entsperrung auf false (dann gilt der Sicher-Modus unten).
+
 schnellantwort:               # Wunsch Tobias 12.11.2026: Antwort-Vorschlag Minuten nach einem grossen Post (live.sh, alle 10 Min.)
   aktiv: true
   konten: [KobeissiLetter, WatcherGuru, lookonchain, BitcoinMagazine, unusual_whales]   # wenige, grosse Konten (Kosten)

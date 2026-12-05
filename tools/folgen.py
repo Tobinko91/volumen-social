@@ -28,6 +28,9 @@ def main(senden=None, schreiber=None, yt_holen=None, yt_schreiber=None, yt_suche
     datum = folgen.heute()
     a = folgen.auswahl(folgen.liste(), stand, int(f.get("x_pro_tag", 10)), int(f.get("andere_pro_tag", 5)),
                        f.get("je_plattform"), datum, int(f.get("sperr_tage", 7)))
+    from social import kanaele
+    if kanaele.x_gesperrt():   # 05.12.2026 X-Sperre: keine X-Konten in der Liste
+        a["x"] = []
     if not f.get("x_per_api", True):   # X-Sicher-Modus (Sperre 04.12.2026): X-Konten von Hand folgen, kein Knopf
         a["andere"] = [dict(k, plattform="x") for k in a["x"]] + a["andere"]
         a["x"] = []
