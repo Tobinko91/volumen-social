@@ -1,0 +1,49 @@
+{
+ "thema": "extreme-fear",
+ "schluss_frage": "fear or opportunity? Tell us below.",
+ "szenen": [
+  {
+   "bild": "szene_0.png",
+   "text": "Winter clearance sale. The crypto Fear and Greed index just hit two out of one hundred. The lowest reading ever."
+  },
+  {
+   "bild": "szene_1.png",
+   "text": "Was forty thousand the bottom? Are we going straight back up? Or one more drop first? Honestly: nobody knows."
+  },
+  {
+   "bild": "szene_2.png",
+   "text": "But look at social media. Everyone is screaming: it's over, Bitcoin is finished, we're going lower. People are giving up. That's when it gets interesting."
+  },
+  {
+   "bild": "szene_3.png",
+   "text": "In a bull market it's the exact opposite. When everyone screams higher, higher, and even your grandma asks about Bitcoin, the top is usually close."
+  },
+  {
+   "bild": "szene_3.png",
+   "foto": {
+    "person": "buffett",
+    "etikett": "WARREN BUFFETT",
+    "kopf": "“Be fearful when others are greedy, and greedy when others are fearful.”",
+    "unter": "The oldest rule in investing"
+   },
+   "text": "Or as Warren Buffett put it: be fearful when others are greedy, and greedy when others are fearful."
+  },
+  {
+   "bild": "szene_5.png",
+   "chart": {
+    "base": "BTC",
+    "intervall": "1d",
+    "anzahl": 90,
+    "titel": "BTC · 1D · live",
+    "box": [
+     40,
+     700,
+     1040,
+     1560
+    ]
+   },
+   "text": "Bitcoin is at {bis} right now. Our bottom zone: thirty five to forty five thousand. Extreme fear has often come near the bottom. We'll see.",
+   "text_ohne": "Our bottom zone: thirty five to forty five thousand. Extreme fear has often come near the bottom. We'll see."
+  }
+ ]
+}
