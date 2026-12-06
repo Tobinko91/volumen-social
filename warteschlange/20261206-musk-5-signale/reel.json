@@ -1,0 +1,53 @@
+{
+ "thema": "musk-signale",
+ "schluss_frage": "have we seen the bottom? Yes or no?",
+ "szenen": [
+  {
+   "bild": "szene_0.png",
+   "foto": {
+    "person": "musk",
+    "etikett": "5 SIGNALS IN DAYS",
+    "kopf": "Elon is talking Bitcoin again",
+    "unter": "Dec 3 – Dec 6, 2026"
+   },
+   "text": "Elon Musk barely talked about Bitcoin for a long time. In the last few days he sent five signals. Pay attention."
+  },
+  {
+   "bild": "szene_1.png",
+   "text": "Signal one. December third, on X: your Bitcoin is safe, for now. Over fifteen million people saw it."
+  },
+  {
+   "bild": "szene_2.png",
+   "text": "Signal two. Same day, at the Tesla shareholder meeting: Bitcoin's long-term future is good. Extremely good engineered scarcity."
+  },
+  {
+   "bild": "szene_3.png",
+   "text": "Signal three. December fourth: artificial intelligence poses no immediate risk to crypto."
+  },
+  {
+   "bild": "szene_4.png",
+   "text": "Signal four. Today, he shared a post: cracking a single Bitcoin key would take longer than the universe has existed."
+  },
+  {
+   "bild": "szene_5.png",
+   "text": "And signal five. The Starship he caught last month is called S42. Written right on it: don't panic."
+  },
+  {
+   "bild": "szene_6.png",
+   "chart": {
+    "base": "BTC",
+    "intervall": "1d",
+    "anzahl": 60,
+    "titel": "BTC · 1D · live",
+    "box": [
+     40,
+     700,
+     1040,
+     1560
+    ]
+   },
+   "text": "Bitcoin is at {bis} right now. Our bottom zone was thirty five to forty five thousand, and we are in it. So: have we just seen the bottom?",
+   "text_ohne": "Our bottom zone was thirty five to forty five thousand, and Bitcoin is in it. So: have we just seen the bottom?"
+  }
+ ]
+}
