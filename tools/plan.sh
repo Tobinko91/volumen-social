@@ -9,7 +9,7 @@
 #   16:00 Coin-Check (10:00 ET)
 #   18:30 „Why did it move?“ fuer den groessten Verlierer (12:30 ET)
 #   15:30 20:30 Kommentar-Vorschlaege (9:30 / 14:30 ET, Tobias postet selbst)
-#   17:30 Folge-Liste an Tobias (X per Knopf, Instagram/YouTube per Link; Wunsch 31.10.)
+#   17:30 Copy-Trades „Closed today“ aus Tobias' Screenshots (S33) + Folge-Liste an Tobias (X per Knopf, Instagram/YouTube per Link; Wunsch 31.10.)
 #   19:00 Wal des Tages (13:00 ET, US-Mittagspause)
 #   21:30 zweites Lern-Reel + Erinnerung an offene Vorschlaege (15:30 ET; spaeter waere fuer die USA besser, ab 22 Uhr ist aber Ruhezeit)
 #   09:00 Gesundheits-Check an Tobias (gestern: Termine, Vorschlaege, Fehler, Update, Daten)
@@ -67,7 +67,7 @@ case "$SLOT" in
   16:00) lauf coincheck ;;
   19:00) lauf wal ;;
   21:30) lauf wissen; { [ "$(date +%u)" = "4" ] && lauf lehrbuch; } || lauf formation; sudo -u redaktion env $UMGEBUNG python3 tools/offen.py --senden ;;   # + S27 Formation des Tages (09.11.); donnerstags S29 „The textbook is WRONG“ statt S27 (10.11.)
-  17:30) sudo -u redaktion env $UMGEBUNG python3 tools/folgen.py --senden ;;
+  17:30) sudo -u redaktion env $UMGEBUNG python3 tools/folgen.py --senden; sudo -u redaktion env $UMGEBUNG python3 tools/copytrades.py --senden ;;   # + S33 Copy-Trades (03.12.)
   15:30|20:30) sudo -u redaktion env $UMGEBUNG python3 tools/kommentare.py --senden ;;
 esac
 echo "$(date '+%F %T') Plan $SLOT erledigt"

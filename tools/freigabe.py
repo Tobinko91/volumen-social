@@ -1,7 +1,8 @@
 """Freigabe-Dienst: wartet auf Knopfdruecke von Tobias im Redaktions-Bot und postet dann.
 
 Laeuft dauerhaft als systemd-Dienst (deploy/volumen-social-freigabe.service), Benutzer "redaktion".
-Knoepfe: Telegram-Kanal, X, Instagram, alle eingerichteten Kanaele, verwerfen; Folge-Liste (X allen folgen). Befehle: /check AKE, /status, /sperre BTC, /entsperre BTC, /pause, /weiter.
+Knoepfe: Telegram-Kanal, X, Instagram, alle eingerichteten Kanaele, verwerfen; Folge-Liste (X allen folgen).
+Fotos = Screenshots geschlossener Copy-Trades (S33, /copy). Befehle: /check AKE, /status, /sperre BTC, /entsperre BTC, /pause, /weiter.
 Nur Nachrichten aus Tobias' Chat werden beachtet.
 """
 from __future__ import annotations
@@ -83,6 +84,9 @@ def posten(g: dict, beitrag_id: str, ziel: str) -> str:
     if ziel == "alle":   # Telegram und X immer (Fehlermeldung, falls nicht eingerichtet), Instagram nur wenn eingerichtet
         k = kanaele.verfuegbar(g)
         ziele = ["telegram", "x"] + [z for z in ("instagram", "tiktok") if k[z]]
+        from social import copytrades
+        if copytrades.ist_werbung(ordner):   # 03.12.2026: Affiliate-Werbung nie auf TikTok (Branded-Content-Verbot)
+            ziele.remove("tiktok") if "tiktok" in ziele else None
         # YouTube nur per eigenem Knopf, solange Uploads privat sind (Wunsch Tobias 02.11.2026, config youtube.in_alle)
         if medium == video and k.get("youtube") and (kanaele._cfg().get("youtube") or {}).get("in_alle", False):
             ziele.append("youtube")
@@ -95,6 +99,11 @@ def posten(g: dict, beitrag_id: str, ziel: str) -> str:
             status_p.write_text(json.dumps(status))
     else:
         ziele = [{"tg": "telegram", "x": "x", "ig": "instagram", "tt": "tiktok", "yt": "youtube"}[ziel]]
+        from social import copytrades
+        if ziele == ["tiktok"] and copytrades.ist_werbung(ordner):
+            return ("🎵 Nicht auf TikTok: Das ist Bitunix-Werbung (#ad, Code). TikTok verbietet bezahlte Werbung für "
+                    "Krypto und Trading-Plattformen, das Konto könnte gesperrt werden. Für TikTok gibt es eine "
+                    "eigene Fassung ohne Werbung.")
         if ziele == ["youtube"] and medium != video:
             return ("▶️ YouTube nimmt nur Videos (Shorts). Dieser Vorschlag ist "
                     + ("eine Bilderserie." if ist_karussell else "ein Bild."))
@@ -243,13 +252,24 @@ def befehl(g: dict, text: str) -> str:
                 stuecke[i].unlink()
                 return f"🗑 {stuecke[i].name} gelöscht.\n" + musik_liste()
         return musik_liste()
+    if cmd == "/copy":   # S33 Copy-Trades des Tages (Screenshots an den Bot), Wunsch Tobias 03.12.2026
+        from social import copytrades
+        if len(teile) > 2 and teile[1].lower() == "weg" and teile[2].isdigit():
+            return copytrades.entfernen(AUSGABE, int(teile[2]))
+        if len(teile) > 1 and teile[1].lower() == "jetzt":
+            import subprocess
+            app = Path(__file__).resolve().parent.parent
+            subprocess.Popen([sys.executable, str(app / "tools" / "copytrades.py"), "--senden", "--immer"],
+                             cwd=str(app), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            return "🐋 Reel „Closed today“ wird gebaut, kommt in 1–2 Minuten."
+        return copytrades.uebersicht(AUSGABE)
     if cmd == "/pause":
         PAUSE.touch()
         return "⏸ Pause: keine neuen Vorschläge, bis du /weiter schreibst."
     if cmd == "/weiter":
         PAUSE.unlink(missing_ok=True)
         return "▶️ Geht weiter."
-    return "Befehle: /check AKE, /warum CLANKER, /hoerprobe Text, /status, /auto (an/aus), /musik, /sperre BTC, /entsperre BTC, /pause, /weiter"
+    return "Befehle: /copy (weg 2, jetzt), /check AKE, /warum CLANKER, /hoerprobe Text, /status, /auto (an/aus), /musik, /sperre BTC, /entsperre BTC, /pause, /weiter"
 
 
 def musik_speichern(g: dict, m: dict, holen=requests.get) -> str:
@@ -293,6 +313,27 @@ def stimme_speichern(g: dict, m: dict, holen=requests.get) -> str:
     eigenstimme.speichern(AUSGABE, r.content)
     return ("🎙️ Danke, Aufnahme gespeichert. Sie kommt ins Video um 21:30 Uhr. "
             "Neue Aufnahme schicken = die alte wird ersetzt.")
+
+
+def copy_screenshot(g: dict, m: dict, holen=requests.get) -> str:
+    """S33: Foto von Tobias = Screenshot eines geschlossenen Copy-Trades -> erkennen und fuer das Tages-Reel merken."""
+    from social import copytrades
+    if m.get("photo"):
+        file_id = max(m["photo"], key=lambda p: p.get("file_size") or p.get("width", 0))["file_id"]
+    else:
+        file_id = m["document"]["file_id"]
+    info = tg(g, "getFile", file_id=file_id)
+    if not info.get("ok"):
+        return "Bild nicht abrufbar, bitte noch einmal schicken."
+    r = holen(f"https://api.telegram.org/file/bot{g['telegram_token']}/{info['result']['file_path']}", timeout=60)
+    r.raise_for_status()
+    if not g.get("anthropic_api_key"):
+        return "Kein Claude-Schlüssel eingerichtet, Bild kann nicht gelesen werden."
+    trade = copytrades.erkennen(r.content, kanaele._cfg(), g["anthropic_api_key"])
+    if not trade.get("ok"):
+        return (f"🤔 Kein geschlossener Trade erkannt ({trade.get('grund')}). Bitte einen Screenshot der "
+                "geschlossenen Position aus Bitunix schicken (Coin und Ergebnis in % müssen lesbar sein).")
+    return copytrades.speichern(AUSGABE, r.content, trade)
 
 
 def musik_liste() -> str:
@@ -348,6 +389,13 @@ def schleife():
                         antwort = stimme_speichern(g, m)
                     except Exception as e:
                         antwort = f"❌ Aufnahme nicht gespeichert: {e}"
+                    tg(g, "sendMessage", chat_id=chef, text=antwort)
+                elif str(m["chat"]["id"]) == chef and (m.get("photo") or (
+                        m.get("document") and (m["document"].get("mime_type") or "").startswith("image/"))):
+                    try:   # 03.12.2026: Screenshot eines Copy-Trades -> Reel „Closed today“ (S33)
+                        antwort = copy_screenshot(g, m)
+                    except Exception as e:
+                        antwort = f"❌ Screenshot nicht gelesen: {str(e)[:200]}"
                     tg(g, "sendMessage", chat_id=chef, text=antwort)
                 elif str(m["chat"]["id"]) == chef and (m.get("audio") or m.get("document")):
                     try:
