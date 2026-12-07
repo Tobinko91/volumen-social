@@ -211,6 +211,9 @@ def nachricht(a: dict, datum: str, kommentare: list[dict] | None = None) -> tupl
               for k in a["x"]]
         z.append("")
     if a["andere"]:
+        if any(k["plattform"] == "x" for k in a["andere"]):
+            z.append("<b>X</b> – bitte selbst in der App folgen, mit ein paar Minuten Pause dazwischen "
+                     "(Sicher-Modus nach der Sperre vom 04.12.).")
         z.append("<b>Instagram / TikTok / YouTube</b> – selbst antippen, folgen und unter den neuesten Markt-Post "
                  "kommentieren (Kommentar antippen = kopiert):")
         for k in a["andere"]:
@@ -219,6 +222,8 @@ def nachricht(a: dict, datum: str, kommentare: list[dict] | None = None) -> tupl
             z.append(f"<b>{nr}.</b> {NAMEN[k['plattform']]}: <a href=\"{LINKS[k['plattform']].format(n=k['name'])}\">"
                      f"{e(k['name'])}</a> – {e(k.get('warum', ''))}" + (" · <i>folgst du schon, nur kommentieren</i>"
                                                                          if k.get("schon") else ""))
+            if k["plattform"] == "x":   # X-Sicher-Modus: nur folgen, nicht kommentieren (Antworten sind begrenzt)
+                continue
             if k.get("video") and k.get("kommentar"):   # YouTube: Kommentar passend zum neuesten Video
                 z.append(f"  🎬 Neuestes Video: <a href=\"{e(k['video']['link'])}\">{e(k['video']['titel'][:90])}</a>")
                 z.append(f"<code>{e(k['kommentar'])}</code>")

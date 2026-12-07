@@ -43,6 +43,9 @@ def main(posts_holen=None, schreiber=None, markt="auto", senden=None, jetzt: flo
          eil_schreiber=None, eil_reel=None) -> int:
     cfg = yaml.safe_load((HIER / "config.yaml").read_text(encoding="utf-8"))
     s = cfg.get("schnellantwort") or {}
+    from social import kanaele
+    if kanaele.x_gesperrt():   # 05.12.2026 X-Sperre
+        return 0
     if not s.get("aktiv"):
         return 0
     jetzt = jetzt or time.time()

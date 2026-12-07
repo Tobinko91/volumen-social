@@ -31,6 +31,9 @@ def _melden(g: dict, senden, text: str) -> None:
 def main(posts_holen=None, schreiber=None, markt="auto", senden=None) -> int:
     cfg = yaml.safe_load((HIER / "config.yaml").read_text(encoding="utf-8"))
     k = cfg.get("kommentare") or {}
+    from social import kanaele
+    if kanaele.x_gesperrt():   # 05.12.2026 X-Sperre
+        return 0
     if not k.get("aktiv", True):
         return 0
     gp = BASIS / "secrets.yaml"
