@@ -1,0 +1,41 @@
+{
+ "thema": "altseason",
+ "frage": {
+  "name": "altcoin season"
+ },
+ "szenen": [
+  {
+   "bild": "szene_0.png",
+   "chart": {
+    "base": "BTC",
+    "intervall": "1w",
+    "anzahl": 104,
+    "titel": "BTC \u00b7 1w \u00b7 last 2 years \u00b7 live",
+    "box": [
+     40,
+     470,
+     1040,
+     1560
+    ]
+   },
+   "text": "Bitcoin is in a bear market. It's down {vom_hoch} from its high. And yet altcoins are doing something they have never done before.",
+   "text_ohne": "Bitcoin is in a bear market. And yet altcoins are doing something they have never done before."
+  },
+  {
+   "bild": "szene_schema.png",
+   "text": "In the bear markets of 2018 and 2022, altcoins bled harder than Bitcoin. This time, coins outside the top 10 have been holding up better than Bitcoin, for more than a year."
+  },
+  {
+   "bild": "szene_2.png",
+   "text": "Alts getting stronger against Bitcoin during a bear market. That has not happened in past cycles."
+  },
+  {
+   "bild": "szene_3.png",
+   "text": "Our view: we expect an extreme altcoin season. We'll see."
+  },
+  {
+   "bild": "szene_4.png",
+   "text": "Our altcoin picks are in our Telegram group. The link is in the description."
+  }
+ ]
+}
