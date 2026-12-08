@@ -1,0 +1,54 @@
+{
+ "thema": "strk-comeback",
+ "frage": {
+  "name": "$STRK"
+ },
+ "szenen": [
+  {
+   "bild": "szene_0.png",
+   "chart": {
+    "base": "STRK",
+    "intervall": "1w",
+    "anzahl": 150,
+    "titel": "STRK \u00b7 1w \u00b7 since listing \u00b7 live",
+    "box": [
+     40,
+     470,
+     1040,
+     1560
+    ]
+   },
+   "text": "Starknet's STRK is down {vom_hoch} from its all-time high. Most people have given up on it. We haven't.",
+   "text_ohne": "Starknet's STRK has lost almost all of its value since launch. Most people have given up on it. We haven't."
+  },
+  {
+   "bild": "szene_schema.png",
+   "text": "We've seen this before. Solana lost more than 95 percent in 2022, and came back in 2023. Cardano lost more than 95 percent before 2020, and came back in 2021."
+  },
+  {
+   "bild": "szene_2.png",
+   "chart": {
+    "base": "STRK",
+    "intervall": "1d",
+    "anzahl": 120,
+    "titel": "STRK \u00b7 1d \u00b7 last 4 months \u00b7 live",
+    "box": [
+     40,
+     470,
+     1040,
+     1560
+    ]
+   },
+   "text": "Here is STRK over the last four months. In that time it moved {chg}. The question is: is this the bottom?",
+   "text_ohne": "Here is STRK over the last four months. The question is: is this the bottom?"
+  },
+  {
+   "bild": "szene_3.png",
+   "text": "Our view: STRK could be the big-cap comeback trade of 2027. We'll see."
+  },
+  {
+   "bild": "szene_4.png",
+   "text": "We posted our full STRK plan in our Telegram group. The link is in the description."
+  }
+ ]
+}
