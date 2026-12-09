@@ -1,0 +1,37 @@
+{
+ "thema": "hei-delisting",
+ "frage": {
+  "name": "$HEI"
+ },
+ "szenen": [
+  {
+   "bild": "szene_0.png",
+   "chart": {
+    "base": "HEI",
+    "intervall": "1h",
+    "anzahl": 36,
+    "titel": "HEI \u00b7 1h \u00b7 since the delist news \u00b7 live",
+    "box": [
+     40,
+     470,
+     1040,
+     1560
+    ]
+   },
+   "text": "Binance is delisting HEI. Since the news, HEI moved {chg}. That's smaller than you'd think.",
+   "text_ohne": "Binance is delisting HEI. So far, the drop is smaller than you'd think."
+  },
+  {
+   "bild": "szene_1.png",
+   "text": "We looked at past Binance delistings. Seven of the eight coins that doubled at the end did the same thing: first a shakeout of 30 to 40 percent, then the squeeze."
+  },
+  {
+   "bild": "szene_2.png",
+   "text": "Example NFP: it fell 41 percent after its delist news, then ran 10x from the low."
+  },
+  {
+   "bild": "szene_3.png",
+   "text": "Our view: HEI hasn't had its shakeout yet. If it follows the pattern, the dip comes before the squeeze. We'll see. But remember: a delisted coin is a lottery ticket."
+  }
+ ]
+}
