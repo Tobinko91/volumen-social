@@ -1,0 +1,47 @@
+{
+ "thema": "fed-hike-eil",
+ "frage": {
+  "name": "the Fed"
+ },
+ "szenen": [
+  {
+   "bild": "szene_0.png",
+   "foto": {
+    "person": "warsh",
+    "etikett": "BREAKING",
+    "kopf": "Fed hikes to 4.00\u20134.25%",
+    "unter": "Dec 9, 2026 \u00b7 2:00 PM ET \u00b7 19:00 UTC"
+   },
+   "text": "Breaking. The Fed under Kevin Warsh just raised rates by a quarter point, to 4.00 to 4.25 percent. Wednesday, December 9th, 2 PM Eastern, 19:00 UTC."
+  },
+  {
+   "bild": "szene_1.png",
+   "text": "And it's not done. The median forecast shows another half point of hikes in 2027. 17 of 18 officials expect more hikes. Inflation forecast: 3.7 percent."
+  },
+  {
+   "bild": "szene_2.png",
+   "text": "The market got scared. The US dollar index jumped to its highest level since March 2025. The S&P 500 fell below 7,200. And crypto pulled back too."
+  },
+  {
+   "bild": "szene_3.png",
+   "chart": {
+    "base": "BTC",
+    "intervall": "1h",
+    "anzahl": 24,
+    "titel": "BTC \u00b7 1h \u00b7 last 24 hours \u00b7 live",
+    "box": [
+     40,
+     470,
+     1040,
+     1560
+    ]
+   },
+   "text": "Bitcoin in the last 24 hours: {chg}.",
+   "text_ohne": "Here is Bitcoin's reaction in the last 24 hours."
+  },
+  {
+   "bild": "szene_4.png",
+   "text": "What it means: higher rates for longer. A strong dollar puts pressure on stocks and crypto. Next, the market watches every inflation report until the next Fed meeting. We'll keep you posted."
+  }
+ ]
+}
