@@ -1,0 +1,43 @@
+{
+ "thema": "fomc-warsh",
+ "frage": {
+  "name": "the Fed"
+ },
+ "szenen": [
+  {
+   "bild": "szene_0.png",
+   "foto": {
+    "person": "warsh",
+    "etikett": "FED DECISION TODAY",
+    "kopf": "Will Warsh hike again?",
+    "unter": "Dec 9, 2026 \u00b7 2:00 PM ET \u00b7 19:00 UTC"
+   },
+   "text": "Today, December 9th, at 2 PM Eastern, 19:00 UTC, Fed chair Kevin Warsh and the FOMC announce their last rate decision of 2026."
+  },
+  {
+   "bild": "szene_1.png",
+   "text": "Futures traders price a 95 percent chance of a quarter-point hike, from 3.75 to 4.00 percent, up to 4.00 to 4.25 percent. 5 percent expect a half-point hike. No change: almost zero."
+  },
+  {
+   "bild": "szene_2.png",
+   "chart": {
+    "base": "BTC",
+    "intervall": "1h",
+    "anzahl": 48,
+    "titel": "BTC \u00b7 1h \u00b7 last 48 hours \u00b7 live",
+    "box": [
+     40,
+     470,
+     1040,
+     1560
+    ]
+   },
+   "text": "Bitcoin into the decision: {chg} in the last 48 hours. A bigger hike would surprise the market.",
+   "text_ohne": "Here is Bitcoin into the decision. A bigger hike would surprise the market."
+  },
+  {
+   "bild": "szene_3.png",
+   "text": "Warsh speaks at 2:30 PM Eastern, 19:30 UTC. We'll post the result as soon as the decision is out."
+  }
+ ]
+}
