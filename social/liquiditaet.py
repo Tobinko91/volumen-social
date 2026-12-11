@@ -101,15 +101,20 @@ def texte(e: dict, cfg: dict, pruefung: list[dict] | None = None, eil: bool = Fa
         sp.append(f"{abs(nu['abstand_pct']):.1f}% below")
     if nxt:
         satz.append("Next zones: " + ", ".join(nxt) + ".")
+    co, cu = cluster(e, 1) if e.get("mit_liquidationen") else ([], [])
+    gr_ = [f"{z['abstand_pct']:+.0f}% {'above' if z['abstand_pct'] > 0 else 'below'}" for z in co + cu]
+    gross_satz = ("Biggest estimated liquidation clusters: " + " and ".join(gr_) + ".") if gr_ else ""
     quote = wirkt(pruefung, r["art"]) if r else None
     if quote is not None:
         satz.append(f"Our estimated {ZONE_EN[r['art']]} zones held {quote:.0f}% of the time.")
-    x = "\n".join([f"💧 {kopf}", *satz, "Estimated zones, not targets.", hw])
+    x = "\n".join([f"💧 {kopf}", *satz, *([gross_satz] if gross_satz else []), "Estimated zones, not targets.", hw])
+    if len(x) > 280:   # 10.12.: zuerst den Cluster-Satz opfern, dann kuerzen
+        x = "\n".join([f"💧 {kopf}", *satz, "Estimated zones, not targets.", hw])
     if len(x) > 280:
         x = "\n".join([f"💧 {kopf}", satz[0], hw])
     oben, unten = zonen(e)
     esc = lambda s: html.escape(s, quote=False)
-    tg = [f"💧 <b>{esc(kopf)}</b>", "", *[esc(s) for s in satz], ""]
+    tg = [f"💧 <b>{esc(kopf)}</b>", "", *[esc(s) for s in satz + ([gross_satz] if gross_satz else [])], ""]
     if oben:
         tg.append("<b>Estimated zones above</b>")
         tg += [f"• {pr(z['mitte'])} ({z['abstand_pct']:+.1f}%) · {ART_EN[z['art']]}{_usd(z)}" for z in oben]
@@ -124,6 +129,9 @@ def texte(e: dict, cfg: dict, pruefung: list[dict] | None = None, eil: bool = Fa
     sprech = [kopf.replace("$", "") + ".", satz[0]]
     if sp:
         sprech.append("Next estimated zones: " + " and ".join(sp) + ".")
+    if gr_:
+        sprech.append("But the big liquidity sits further away: " + " and ".join(
+            f"{abs(z['abstand_pct']):.0f}% {'above' if z['abstand_pct'] > 0 else 'below'}" for z in co + cu) + ".")
     sprech += [z for z in satz[1:] if z.startswith("Our estimated")]
     return {"x": x, "telegram": "\n".join(tg), "sprech": sprech, "kopf": kopf}
 
@@ -135,6 +143,9 @@ def fakten(e: dict, pruefung: list[dict] | None = None) -> dict:
     werte += [round(e.get("chg24") or 0), round(e.get("chg1h") or 0)]
     werte += [round((z.get("usd") or 0) / 1e6, 1) for z in zs] + [round((z.get("usd") or 0) / 1e3) for z in zs]
     werte += [round(r["zone"]["abprall_pct"]) for r in pruefung or [] if (r.get("zone") or {}).get("abprall_pct")]
+    co, cu = cluster(e) if e.get("heatmap") else ([], [])
+    werte += [round(z["abstand_pct"]) for z in co + cu] + [abs(round(z["abstand_pct"])) for z in co + cu]
+    werte += [_pz(z["preis"]) for z in co + cu] + [round(z["usd"] / 1e6, 1) for z in co + cu]
     return {"base": e["base"], "zahlen": werte}
 
 
@@ -168,7 +179,10 @@ def _chart(img, th, box, e: dict):
     x0, y0, x1, y1 = box
     k = e.get("kerzen") or []
     oben, unten = zonen(e)
-    preise = [v for c in k for v in (c[2], c[3])] + [z[s] for z in oben + unten for s in ("von", "bis")]
+    co, cu = cluster(e, 2) if e.get("mit_liquidationen") else ([], [])
+    gross = [z for z in co + cu if abs(z["abstand_pct"]) <= 60]   # 10.12.: grosse Cluster auch weiter weg
+    preise = ([v for c in k for v in (c[2], c[3])] + [z[s] for z in oben + unten for s in ("von", "bis")]
+              + [z["preis"] for z in gross])
     if not preise:
         return
     lo, hi = min(preise), max(preise)
@@ -182,8 +196,16 @@ def _chart(img, th, box, e: dict):
     for z in oben + unten:
         liq = z["art"] in LIQ
         ed.rectangle([px0, Y(z["bis"]), x1 - 20, Y(z["von"])], fill=rgb("#B69CFF" if liq else "#F2F0FF", 70 if liq else 38))
+    for z in gross:   # grosse Cluster: kraeftiges Band ueber die ganze Breite
+        dicke = 6 + 10 * z["staerke"]
+        ed.rectangle([px0, Y(z["preis"]) - dicke / 2, x1 - 20, Y(z["preis"]) + dicke / 2],
+                     fill=rgb("#FF7A8F" if z["abstand_pct"] > 0 else "#3CF2C0", 150))
     img.alpha_composite(ebene)
     d = ImageDraw.Draw(img)
+    for z in gross:
+        txt = f"big liq. cluster {z['abstand_pct']:+.0f}% · {pr(z['preis'])} {_usd_kurz(z['usd'])}"
+        d.text((px0 + 12, Y(z["preis"]) - (34 if z["abstand_pct"] > 0 else -10)), txt, font=font("Bold", 22),
+               fill=rgb("#FF7A8F") if z["abstand_pct"] > 0 else rgb("#3CF2C0"))
     n = len(k)
     if n:
         bw = (px1 - px0) / n
@@ -233,7 +255,7 @@ def heatmap_bild(e: dict, ziel: Path, W: int = 1080, H: int = 1350, titel: str |
     box = (60, y, W - 60, H - (140 if H < 1600 else 720))
     design.karte(img, th, box)
     x0, by0, x1, by1 = box
-    px0, px1, py0, py1 = x0 + 24, x1 - 150, by0 + 24, by1 - 44
+    px0, px1, py0, py1 = x0 + 24, x1 - 300, by0 + 24, by1 - 44
     zeiten, preise = hm["zeiten"], hm["preise"]
     mx = hm.get("max_usd") or max(max(a + b for a, b in zip(lz, sz)) for lz, sz in zip(hm["long_usd"], hm["short_usd"])) or 1
     nt, npr = len(zeiten), len(preise)
@@ -248,34 +270,63 @@ def heatmap_bild(e: dict, ziel: Path, W: int = 1080, H: int = 1350, titel: str |
             return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3))
         t = (w - 0.6) / 0.4
         return tuple(int(b[i] + (c[i] - b[i]) * t) for i in range(3))
-    bw = (px1 - px0) / nt
+    # Wunsch Tobias 10.12.2026: glatte Baender wie bei grossen Heatmaps statt Kaestchen, Grundrauschen dunkel
+    # sichtbar lassen (zeigt, wo sich Liquiditaet ueber Tage aufbaut), danach weich hochskalieren.
+    klein = Image.new("RGB", (nt, npr))
     for ti in range(nt):
         for pj in range(npr):
             w = (hm["long_usd"][ti][pj] + hm["short_usd"][ti][pj]) / mx
-            if w < 0.08:   # Grundrauschen weglassen
-                continue
-            ya = Y(preise[pj])
-            yb = Y(preise[pj + 1]) if pj + 1 < npr else ya - (py1 - py0) / npr
-            d.rectangle([px0 + ti * bw, yb, px0 + (ti + 1) * bw, ya], fill=farbe(w))
+            klein.putpixel((ti, npr - 1 - pj), farbe(w ** 1.5) if w > 0.03 else (28, 22, 64))
+    from PIL import ImageFilter
+    breit_, hoch_ = int(px1 - px0), int(Y(preise[0]) - Y(preise[-1]))
+    gross = klein.resize((breit_, max(1, hoch_)), Image.BICUBIC).filter(ImageFilter.GaussianBlur(1.2))
+    img.paste(gross, (int(px0), int(Y(preise[-1]))))
+    d = ImageDraw.Draw(img)
     k = [c for c in e.get("kerzen") or [] if c[0] >= zeiten[0]]
     if len(k) > 1:
         t0_, t1_ = zeiten[0], zeiten[-1] + (zeiten[-1] - zeiten[-2] if nt > 1 else 3600)
         X = lambda t: px0 + (px1 - px0) * (t - t0_) / (t1_ - t0_)
         d.line([(X(c[0]), Y(c[4])) for c in k], fill=rgb(design.TEXT), width=3)
+    grosse = profil(img, e, Y, int(px1 + 10), 140) or []
+    d = ImageDraw.Draw(img)
     fl = font("SemiBold", 22)
+    xl = px1 + 160
     belegt = [Y(e["preis"])]
-    d.text((px1 + 14, Y(e["preis"]) - 12), pr(e["preis"]), font=font("Bold", 24), fill=th.text)
+    d.text((xl, Y(e["preis"]) - 12), pr(e["preis"]), font=font("Bold", 24), fill=th.text)
+    for z in grosse:   # 10.12.: grosse Cluster mit Abstand und Summe beschriften
+        yy = Y(z["preis"])
+        if all(abs(yy - b) > 50 for b in belegt):
+            belegt.append(yy)
+            fa = rgb("#FF7A8F") if z["abstand_pct"] > 0 else rgb(design.MINZE)
+            d.text((xl, yy - 26), f"{z['abstand_pct']:+.0f}%", font=font("Bold", 26), fill=fa)
+            d.text((xl, yy + 4), _usd_kurz(z["usd"]), font=font("Medium", 20), fill=th.neben)
     for p in (preise[0], preise[npr // 2], preise[-1]):
         if all(abs(Y(p) - b) > 40 for b in belegt):
             belegt.append(Y(p))
-            d.text((px1 + 14, Y(p) - 12), pr(p), font=fl, fill=th.neben)
+            d.text((xl, Y(p) - 12), pr(p), font=fl, fill=th.neben)
     d.text((px0, by1 - 34), "WhaleSqueeze · estimated liquidation heatmap · brighter = more estimated liquidations",
            font=font("Medium", 20), fill=th.neben)
-    h = hellster(e)
-    if h:   # Mittelpunkt des hellsten Bandes fuer den Zoom im Reel
+    # 11.12.2026 (Wunsch Tobias): Weg vom Kurs zum groessten Cluster zeigen – gestrichelter Pfeil im Bild,
+    # im Reel faehrt die Kamera vom Kurs zum Cluster (video.py liest start + fokus).
+    co, cu = cluster(e, 1)
+    ziel_c = max(co + cu, key=lambda z: z["usd"] or 0) if (co or cu) else None
+    if ziel_c:
+        xa, ya_, yz = px1 - 40, Y(e["preis"]), Y(ziel_c["preis"])
+        fa = rgb("#FF7A8F") if ziel_c["abstand_pct"] > 0 else rgb(design.MINZE)
+        schritt = 18 if yz > ya_ else -18
+        for yy in range(int(ya_), int(yz) - schritt // 2, schritt):
+            d.line([(xa, yy), (xa, yy + schritt * 0.55)], fill=fa, width=4)
+        spitze = 18 if yz > ya_ else -18
+        d.polygon([(xa - 14, yz - spitze), (xa + 14, yz - spitze), (xa, yz)], fill=fa)
         ziel.parent.mkdir(parents=True, exist_ok=True)
-        ziel.with_suffix(".fokus.json").write_text(json.dumps({"fokus": [round(px0 + (px1 - px0) * 0.75),
-                                                                         round(Y(h["preis"]))]}))
+        ziel.with_suffix(".fokus.json").write_text(json.dumps({
+            "start": [round(xa), round(ya_)], "fokus": [round(xa - 120), round(yz)]}))
+    else:
+        h = hellster(e)
+        if h:   # Mittelpunkt des hellsten Bandes fuer den Zoom im Reel
+            ziel.parent.mkdir(parents=True, exist_ok=True)
+            ziel.with_suffix(".fokus.json").write_text(json.dumps({"fokus": [round(px0 + (px1 - px0) * 0.75),
+                                                                             round(Y(h["preis"]))]}))
     design.fuss(img, th, "Not financial advice.")
     ziel.parent.mkdir(parents=True, exist_ok=True)
     img.convert("RGB").save(ziel)
@@ -291,6 +342,61 @@ def hellster(e: dict) -> dict | None:
     j = max(range(len(letzte)), key=lambda i: letzte[i])
     p = hm["preise"][j]
     return {"preis": p, "abstand_pct": round((p / e["preis"] - 1) * 100, 1), "usd": letzte[j]}
+
+
+def cluster(e: dict, n: int = 3) -> tuple[list[dict], list[dict]]:
+    """Wunsch Tobias 10.12.2026: nicht nur die naechsten Zonen (1-2 %), sondern wo GROSSE Liquiditaet liegt.
+    Aus der letzten Heatmap-Spalte: oben Short-, unten Long-Liquidationen, je 3 Nachbar-Stufen geglaettet,
+    lokale Maxima nach Summe sortiert, mindestens 3 Stufen Abstand. Gibt (oben, unten) zurueck, je nach Summe."""
+    hm = e.get("heatmap")
+    if not hm or not hm.get("preise"):
+        return [], []
+    ps, p0 = hm["preise"], e["preis"]
+    lz, sz = hm["long_usd"][-1], hm["short_usd"][-1]
+    roh = [(sz[i] if ps[i] > p0 else lz[i]) for i in range(len(ps))]
+    gl = [sum(roh[max(0, i - 1):i + 2]) for i in range(len(roh))]
+    mx = max(gl) or 1
+    kand = [i for i in range(len(gl)) if gl[i] > 0.12 * mx and gl[i] >= max(gl[max(0, i - 2):i + 3])]
+    def waehlen(seite):
+        gew = []
+        for i in sorted((i for i in kand if (ps[i] > p0) == seite), key=lambda i: -gl[i]):
+            if all(abs(i - j) >= 3 for j in gew):
+                gew.append(i)
+        return [{"preis": ps[i], "abstand_pct": round((ps[i] / p0 - 1) * 100, 1), "usd": roh[i] + sum(
+            roh[max(0, i - 1):i + 2]) - roh[i], "staerke": round(gl[i] / mx, 2)} for i in gew[:n]]
+    return waehlen(True), waehlen(False)
+
+
+def _usd_kurz(u: float | None) -> str:
+    if not u:
+        return ""
+    return f"~${u / 1e6:.1f}M" if u >= 1e6 else f"~${u / 1e3:.0f}K"
+
+
+def profil(img, e: dict, Y, x0: int, breite: int, markieren: int = 2):
+    """Liquiditaets-Profil rechts neben dem Chart (wie die Seitenleiste bei Liquidations-Heatmaps):
+    je Preisstufe ein Balken, oben Short- (rosa), unten Long-Liquidationen (minze), Laenge = geschaetzte USD.
+    Die groessten Cluster je Seite werden beschriftet."""
+    from . import design
+    from .design import font, rgb
+    hm = e.get("heatmap")
+    if not hm:
+        return
+    d = ImageDraw.Draw(img)
+    ps, p0 = hm["preise"], e["preis"]
+    werte = [(hm["short_usd"][-1][i] if ps[i] > p0 else hm["long_usd"][-1][i]) for i in range(len(ps))]
+    mx = max(werte) or 1
+    for i, w in enumerate(werte):
+        if w <= 0:
+            continue
+        ya = Y(ps[i])
+        yb = Y(ps[i + 1]) if i + 1 < len(ps) else ya - 4
+        h = max(2, abs(ya - yb) - 1)
+        farbe = rgb("#FF7A8F") if ps[i] > p0 else rgb(design.MINZE)
+        d.rectangle([x0, ya - h, x0 + max(2, int(breite * (w / mx) ** 0.7)), ya], fill=farbe)
+    d.line([(x0, Y(p0)), (x0 + breite, Y(p0))], fill=rgb(design.TEXT), width=2)
+    oben, unten = cluster(e)
+    return oben[:markieren] + unten[:markieren]
 
 
 def heat_kopf(e: dict) -> str:

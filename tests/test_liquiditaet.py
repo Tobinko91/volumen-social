@@ -117,3 +117,22 @@ class EilTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class GrosseClusterTest(unittest.TestCase):
+    """11.12.2026: grosse Cluster, Pfeil und Kamerafahrt vom Kurs zum groessten Cluster."""
+
+    def test_cluster_und_fahrt(self):
+        import json as _j, tempfile
+        from pathlib import Path as _P
+        from social import liquiditaet as L
+        e = _j.loads((_P(__file__).parent.parent / "beispieldaten" / "liquiditaet.json").read_text())["coins"][0]
+        oben, unten = L.cluster(e)
+        self.assertTrue(oben and unten)
+        self.assertTrue(all(z["abstand_pct"] > 0 for z in oben) and all(z["abstand_pct"] < 0 for z in unten))
+        with tempfile.TemporaryDirectory() as t:
+            ziel = _P(t) / "h.png"
+            L.heatmap_bild(e, ziel, H=1920)
+            f = _j.loads(ziel.with_suffix(".fokus.json").read_text())
+            self.assertIn("start", f)
+            self.assertIn("fokus", f)

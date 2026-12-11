@@ -133,10 +133,14 @@ def bauen(bilder: list[Path], toene: list[Path], dauern: list[float], ziel: Path
                     f"y='ih/2-(ih/zoom/2)':d={n}:s={W}x{H}:fps={fps}")
         fokus_p = Path(b).with_suffix(".fokus.json") if not isinstance(b, (list, tuple)) else None
         if fokus_p and fokus_p.exists():   # 10.11.2026 (S24/S28): langsamer Zoom auf den hellsten Cluster
-            fx, fy = json.loads(fokus_p.read_text())["fokus"]
+            fj = json.loads(fokus_p.read_text())
+            fx, fy = fj["fokus"]
             fx, fy = fx * 2, fy * 2   # Bild wird vor dem Zoom auf doppelte Groesse skaliert
-            zoom = (f"zoompan=z='1+0.30*on/{n}':x='max(0,min(iw-iw/zoom,{fx}-iw/zoom/2))':"
-                    f"y='max(0,min(ih-ih/zoom,{fy}-ih/zoom/2))':d={n}:s={W}x{H}:fps={fps}")
+            sx, sy = [c * 2 for c in fj.get("start", fj["fokus"])]
+            # 11.12.2026: Kamerafahrt vom Kurs (start) zum groessten Cluster (fokus), weich (smoothstep)
+            glatt = f"(3*pow(on/{n},2)-2*pow(on/{n},3))"
+            zoom = (f"zoompan=z='1+0.35*on/{n}':x='max(0,min(iw-iw/zoom,({sx}+({fx}-{sx})*{glatt})-iw/zoom/2))':"
+                    f"y='max(0,min(ih-ih/zoom,({sy}+({fy}-{sy})*{glatt})-ih/zoom/2))':d={n}:s={W}x{H}:fps={fps}")
         ut = []
         if texte and i < len(texte) and texte[i]:
             marken = Path(t).with_suffix(".json")
