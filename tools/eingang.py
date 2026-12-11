@@ -166,6 +166,12 @@ def main() -> int:
         ton = ""
         if (ziel / "reel.json").exists() and not (ziel / "video.mp4").exists():   # Reel: Server spricht + schneidet
             from social import reel
+            try:   # 11.12.2026 (Cramer-Reel): fehlende Personenfotos der Foto-Szenen vorher von Commons nachladen
+                for s_ in json.loads((ziel / "reel.json").read_text(encoding="utf-8")).get("szenen", []):
+                    if isinstance(s_.get("foto"), dict):
+                        foto_nachladen(s_["foto"])
+            except Exception as e:
+                print("Foto-Nachladen fuer Reel:", e)
             try:
                 ton = "\n🎙 Ton: " + reel.bauen(ziel, cfg, geheim)
                 live_texte(ziel)
