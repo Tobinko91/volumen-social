@@ -1,0 +1,42 @@
+{
+ "thema": "inverse-cramer",
+ "frage": {
+  "name": "Cramer"
+ },
+ "schluss_frage": "Bottom in, or inverse Cramer?",
+ "szenen": [
+  {
+   "bild": "szene_0.png",
+   "text": "Jim Cramer just told investors to buy the dip. Should you? Look at his history first."
+  },
+  {
+   "bild": "szene_1.png",
+   "text": "March 11th, 2008. Cramer on Mad Money: Bear Stearns is fine, don't move your money. Days later, Bear Stearns collapsed."
+  },
+  {
+   "bild": "szene_2.png",
+   "text": "December 5th, 2022. Bitcoin at 17,150 dollars. Cramer: it's never too late to sell. Within a year, Bitcoin more than doubled."
+  },
+  {
+   "bild": "szene_3.png",
+   "text": "But here's the twist. A real fund betting against his picks launched in 2023, and shut down within a year. So Inverse Cramer is a meme, not a law."
+  },
+  {
+   "bild": "szene_4.png",
+   "chart": {
+    "base": "BTC",
+    "intervall": "1d",
+    "anzahl": 120,
+    "titel": "BTC \u00b7 1d \u00b7 live",
+    "box": [
+     40,
+     470,
+     1040,
+     1560
+    ]
+   },
+   "text": "Bitcoin is down {vom_hoch} from its high. Cramer says buy the dip. Our view: we may not have seen the bottom yet. We'll see.",
+   "text_ohne": "Cramer says buy the dip. Our view: we may not have seen the bottom yet. We'll see."
+  }
+ ]
+}
