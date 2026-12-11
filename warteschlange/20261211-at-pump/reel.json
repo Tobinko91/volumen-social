@@ -1,0 +1,50 @@
+{
+ "thema": "at-pump",
+ "frage": {
+  "name": "$AT"
+ },
+ "szenen": [
+  {
+   "bild": "szene_0.png",
+   "chart": {
+    "base": "AT",
+    "intervall": "1h",
+    "anzahl": 48,
+    "titel": "AT \u00b7 1h \u00b7 last 48 hours \u00b7 live",
+    "box": [
+     40,
+     470,
+     1040,
+     1560
+    ]
+   },
+   "text": "APRO, ticker AT, is up {chg} in the last 48 hours.",
+   "text_ohne": "APRO, ticker AT, just exploded."
+  },
+  {
+   "bild": "szene_1.png",
+   "chart": {
+    "base": "AT",
+    "intervall": "1d",
+    "anzahl": 150,
+    "titel": "AT \u00b7 1d \u00b7 live",
+    "box": [
+     40,
+     470,
+     1040,
+     1560
+    ]
+   },
+   "text": "It went from a months-long downtrend straight back up, in a single day.",
+   "text_ohne": "It went from a months-long downtrend straight back up, in a single day."
+  },
+  {
+   "bild": "szene_2.png",
+   "text": "Our view: every shitcoin pump comes with a dump. We expect a big part of this move to be given back. We'll see. Watch this one closely."
+  },
+  {
+   "bild": "szene_3.png",
+   "text": "We'll share where we place our short limit orders in our Telegram group. Follow us there, so you get them in time. The link is in the description."
+  }
+ ]
+}
