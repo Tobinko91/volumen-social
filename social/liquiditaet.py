@@ -306,11 +306,27 @@ def heatmap_bild(e: dict, ziel: Path, W: int = 1080, H: int = 1350, titel: str |
             d.text((xl, Y(p) - 12), pr(p), font=fl, fill=th.neben)
     d.text((px0, by1 - 34), "WhaleSqueeze · estimated liquidation heatmap · brighter = more estimated liquidations",
            font=font("Medium", 20), fill=th.neben)
-    h = hellster(e)
-    if h:   # Mittelpunkt des hellsten Bandes fuer den Zoom im Reel
+    # 11.12.2026 (Wunsch Tobias): Weg vom Kurs zum groessten Cluster zeigen – gestrichelter Pfeil im Bild,
+    # im Reel faehrt die Kamera vom Kurs zum Cluster (video.py liest start + fokus).
+    co, cu = cluster(e, 1)
+    ziel_c = max(co + cu, key=lambda z: z["usd"] or 0) if (co or cu) else None
+    if ziel_c:
+        xa, ya_, yz = px1 - 40, Y(e["preis"]), Y(ziel_c["preis"])
+        fa = rgb("#FF7A8F") if ziel_c["abstand_pct"] > 0 else rgb(design.MINZE)
+        schritt = 18 if yz > ya_ else -18
+        for yy in range(int(ya_), int(yz) - schritt // 2, schritt):
+            d.line([(xa, yy), (xa, yy + schritt * 0.55)], fill=fa, width=4)
+        spitze = 18 if yz > ya_ else -18
+        d.polygon([(xa - 14, yz - spitze), (xa + 14, yz - spitze), (xa, yz)], fill=fa)
         ziel.parent.mkdir(parents=True, exist_ok=True)
-        ziel.with_suffix(".fokus.json").write_text(json.dumps({"fokus": [round(px0 + (px1 - px0) * 0.75),
-                                                                         round(Y(h["preis"]))]}))
+        ziel.with_suffix(".fokus.json").write_text(json.dumps({
+            "start": [round(xa), round(ya_)], "fokus": [round(xa - 120), round(yz)]}))
+    else:
+        h = hellster(e)
+        if h:   # Mittelpunkt des hellsten Bandes fuer den Zoom im Reel
+            ziel.parent.mkdir(parents=True, exist_ok=True)
+            ziel.with_suffix(".fokus.json").write_text(json.dumps({"fokus": [round(px0 + (px1 - px0) * 0.75),
+                                                                             round(Y(h["preis"]))]}))
     design.fuss(img, th, "Not financial advice.")
     ziel.parent.mkdir(parents=True, exist_ok=True)
     img.convert("RGB").save(ziel)
