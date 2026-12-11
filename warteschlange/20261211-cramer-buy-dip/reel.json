@@ -1,0 +1,38 @@
+{
+ "thema": "cramer-buy-dip",
+ "frage": {
+  "name": "Cramer"
+ },
+ "schluss_frage": "Buy the dip or inverse Cramer?",
+ "szenen": [
+  {
+   "bild": "szene_0.png",
+   "text": "Jim Cramer just told investors to buy the dip. That's after the Fed raised rates on Wednesday and stocks and crypto pulled back."
+  },
+  {
+   "bild": "szene_1.png",
+   "text": "And crypto Twitter has a favorite joke for that: Inverse Cramer. When he says buy, do the opposite. It's a meme, not a strategy."
+  },
+  {
+   "bild": "szene_2.png",
+   "chart": {
+    "base": "BTC",
+    "intervall": "1h",
+    "anzahl": 72,
+    "titel": "BTC \u00b7 1h \u00b7 last 3 days \u00b7 live",
+    "box": [
+     40,
+     470,
+     1040,
+     1560
+    ]
+   },
+   "text": "Here is Bitcoin over the last three days: {chg}.",
+   "text_ohne": "Here is Bitcoin over the last three days."
+  },
+  {
+   "bild": "szene_3.png",
+   "text": "Our view: after a Fed hike, with more hikes signaled for 2027, dips can run deeper than expected. We'd rather wait for the market to calm down. We'll see."
+  }
+ ]
+}
