@@ -1,0 +1,25 @@
+{
+ "thema": "btc-dominanz-altseason",
+ "frage": {
+  "name": "altcoin season"
+ },
+ "schluss_frage": "Which coin hits $100B next?",
+ "szenen": [
+  {
+   "bild": "szene_0.png",
+   "text": "Bitcoin's share of the whole crypto market, the dominance, is cracking. It just slipped to about 56 percent."
+  },
+  {
+   "bild": "szene_1.png",
+   "text": "History: in 2018, dominance fell from about 85 to 35 percent, and Ethereum and XRP both topped 100 billion dollars. In 2021 it fell from about 70 to 40 percent. BNB topped 100 billion, Doge and Solana came close."
+  },
+  {
+   "bild": "szene_2.png",
+   "text": "Now it's breaking down again. Our view: we expect an extreme altcoin season. We'll see."
+  },
+  {
+   "bild": "szene_3.png",
+   "text": "So which coins hit 100 billion dollars next? Tell us in the comments."
+  }
+ ]
+}
