@@ -1,0 +1,38 @@
+{
+ "thema": "river-ergebnis",
+ "frage": {
+  "name": "$RIVER"
+ },
+ "schluss_frage": "What should we trade next?",
+ "szenen": [
+  {
+   "bild": "szene_0.png",
+   "chart": {
+    "base": "RIVER",
+    "intervall": "4h",
+    "anzahl": 80,
+    "titel": "RIVER \u00b7 4h \u00b7 since Dec 1 \u00b7 live",
+    "box": [
+     40,
+     470,
+     1040,
+     1560
+    ]
+   },
+   "text": "On December 4th we told you: we just went long RIVER. Here's what happened since.",
+   "text_ohne": "On December 4th we told you: we just went long RIVER. Here's what happened since."
+  },
+  {
+   "bild": "szene_1.png",
+   "text": "Our trade is closed. Entry around 0.50, exit at 1.26. That's a 151 percent price move. With 25x leverage, that's over 3,700 percent on margin. But leverage works both ways. It's high risk."
+  },
+  {
+   "bild": "szene_2.png",
+   "text": "We post our entries first in our free Telegram group. The link is in the description."
+  },
+  {
+   "bild": "szene_3.png",
+   "text": "And if you trade on Bitunix, use our code AltcoinCopyWhales. You save 20 percent on futures fees and 10 percent on spot. You can also copy our trades. This is an ad, we are a Bitunix partner."
+  }
+ ]
+}
