@@ -1,0 +1,38 @@
+{
+ "thema": "btc-16-jahre-trend",
+ "frage": {
+  "name": "Bitcoin"
+ },
+ "schluss_frage": "One last bull run or multi-year reset?",
+ "szenen": [
+  {
+   "bild": "szene_0.png",
+   "chart": {
+    "base": "BTC",
+    "intervall": "1w",
+    "anzahl": 200,
+    "titel": "BTC \u00b7 1w \u00b7 ~4 years \u00b7 live",
+    "box": [
+     40,
+     470,
+     1040,
+     1560
+    ]
+   },
+   "text": "Bitcoin is {vom_hoch} below its high. And the big trend may be running out of steam.",
+   "text_ohne": "Bitcoin's big trend may be running out of steam."
+  },
+  {
+   "bild": "szene_1.png",
+   "text": "Look at sixteen years of Bitcoin on a log scale. Every cycle draws a flatter curve. Each wave gains less than the one before."
+  },
+  {
+   "bild": "szene_2.png",
+   "text": "Two scenarios. A: one last classic bull cycle from 2027 to 2029, if Bitcoin holds around 35 thousand dollars, the 0.618 Fibonacci level. B: sixteen years of uptrend need a multi-year correction first."
+  },
+  {
+   "bild": "szene_3.png",
+   "text": "Our view: our main scenario is one more cycle, as long as Bitcoin holds around 35 thousand. But be open to a longer correction. We'll see."
+  }
+ ]
+}
