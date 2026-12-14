@@ -1,0 +1,38 @@
+{
+ "thema": "rainbow-chart",
+ "frage": {
+  "name": "the Rainbow Chart"
+ },
+ "schluss_frage": "Fire sale or broken model?",
+ "szenen": [
+  {
+   "bild": "szene_0.png",
+   "text": "The Bitcoin Rainbow Chart just broke. Bitcoin slipped below its lowest band."
+  },
+  {
+   "bild": "szene_1.png",
+   "text": "It's one of the most famous Bitcoin charts: a curve with color bands, from fire sale to maximum bubble. For over a decade, Bitcoin stayed inside it."
+  },
+  {
+   "bild": "szene_2.png",
+   "chart": {
+    "base": "BTC",
+    "intervall": "1w",
+    "anzahl": 104,
+    "titel": "BTC \u00b7 1w \u00b7 last 2 years \u00b7 live",
+    "box": [
+     40,
+     470,
+     1040,
+     1560
+    ]
+   },
+   "text": "Now Bitcoin is {vom_hoch} below its high, and below the fire sale band.",
+   "text_ohne": "Now Bitcoin sits below the fire sale band."
+  },
+  {
+   "bild": "szene_3.png",
+   "text": "Our view: about time. Every cycle gave less than the one before. A curve built on the past can't promise the future. Fire sale, or a broken model? We'll see."
+  }
+ ]
+}
