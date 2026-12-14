@@ -49,6 +49,28 @@ def pruefen(ordner: Path, cfg: dict, sperr: set[str]) -> list[str]:
     return fehler
 
 
+def privat_senden(ziel: Path, geheim: dict, tg=None) -> str:
+    """12.12.2026 (Wunsch Tobias): Beitraege fuer seine PRIVATEN Call-Accounts (X, Instagram) im Bitunix-Stil
+    kommen als Paket im Unterordner privat/ mit und werden ihm nur zugestellt (zum Kopieren auf dem iPhone),
+    nie automatisch gepostet. Bilder/Videos als Datei, Texte (x.txt, insta.txt) als eigene Nachricht."""
+    tg = tg or telegram
+    p = ziel / "privat"
+    if not p.is_dir():
+        return ""
+    tg.text_senden(geheim, "🔒 Für deinen privaten Account (Bitunix-Stil) – nur zum Kopieren, wird NICHT automatisch "
+                           "gepostet. Musik bei Instagram in der App hinzufügen.")
+    n = 0
+    for f in sorted(p.iterdir()):
+        if f.suffix.lower() in (".png", ".jpg", ".jpeg"):
+            n += bool(tg.bild_senden(geheim, f, f.stem))
+        elif f.suffix.lower() == ".mp4":
+            n += bool(tg.video_senden(geheim, f, f.stem))
+    for name, titel in (("x.txt", "📝 Text für X"), ("insta.txt", "📝 Text für Instagram")):
+        if (p / name).exists():
+            tg.text_senden(geheim, f"{titel}:\n\n" + (p / name).read_text(encoding="utf-8").strip())
+    return f"\n🔒 Privat-Paket zugestellt ({n} Dateien)"
+
+
 def live_texte(ziel: Path) -> None:
     """Live-Zahlen des Reels (live_werte.json) in post_x.txt / post_telegram.txt einsetzen; sonst *_ohne.txt."""
     try:
@@ -192,6 +214,10 @@ def main() -> int:
         if not gesendet:   # beim naechsten Lauf noch einmal versuchen, statt still zu verschwinden
             print("Eingang:", o.name, "NICHT zugestellt, neuer Versuch beim naechsten Lauf")
             continue
+        try:
+            privat_senden(ziel, geheim)
+        except Exception as e:
+            print("Privat-Paket:", o.name, e)
         stand.append(o.name)
         print("Eingang:", o.name, fehler or "ok")
     stand_p.write_text(json.dumps(stand[-500:]))
