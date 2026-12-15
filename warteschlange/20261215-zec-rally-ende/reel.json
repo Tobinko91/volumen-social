@@ -1,0 +1,46 @@
+{
+ "thema": "zec-rally-ende",
+ "frage": {
+  "name": "$ZEC"
+ },
+ "szenen": [
+  {
+   "bild": "szene_0.png",
+   "chart": {
+    "base": "ZEC",
+    "intervall": "1d",
+    "anzahl": 160,
+    "titel": "ZEC \u00b7 1d \u00b7 live",
+    "box": [
+     40,
+     470,
+     1040,
+     1560
+    ]
+   },
+   "text": "Zcash had a huge rally. Now ZEC is {vom_hoch} below its high.",
+   "text_ohne": "Zcash had a huge rally. Now it's fading."
+  },
+  {
+   "bild": "szene_1.png",
+   "chart": {
+    "base": "ZEC",
+    "intervall": "4h",
+    "anzahl": 60,
+    "titel": "ZEC \u00b7 4h \u00b7 last 10 days \u00b7 live",
+    "box": [
+     40,
+     470,
+     1040,
+     1560
+    ]
+   },
+   "text": "Over the last ten days, ZEC moved {chg}. The momentum keeps slipping.",
+   "text_ohne": "And the momentum keeps slipping."
+  },
+  {
+   "bild": "szene_2.png",
+   "text": "Our view: the ZEC rally is slowly coming to an end. If Bitcoin keeps moving sideways, we expect ZEC to keep losing momentum. We'll see."
+  }
+ ]
+}
