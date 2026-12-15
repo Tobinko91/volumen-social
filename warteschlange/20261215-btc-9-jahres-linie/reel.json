@@ -1,0 +1,34 @@
+{
+ "thema": "btc-9-jahres-linie",
+ "frage": {
+  "name": "Bitcoin"
+ },
+ "schluss_frage": "Fakeout or new bear stage?",
+ "szenen": [
+  {
+   "bild": "szene_0.png",
+   "chart": {
+    "base": "BTC",
+    "intervall": "1w",
+    "anzahl": 104,
+    "titel": "BTC \u00b7 1w \u00b7 last 2 years \u00b7 live",
+    "box": [
+     40,
+     470,
+     1040,
+     1560
+    ]
+   },
+   "text": "Bitcoin just lost a support line that held for nine years. It's now {vom_hoch} below its high.",
+   "text_ohne": "Bitcoin just lost a support line that held for nine years."
+  },
+  {
+   "bild": "szene_1.png",
+   "text": "Look at the weekly chart since 2017. In 2018, 2019, 2020, 2022 and earlier this year, Bitcoin bounced off this line. Now it fell below it."
+  },
+  {
+   "bild": "szene_2.png",
+   "text": "Our view: losing a nine-year support is not bullish. We expect a new stage: slower price action with less upside. Be ready for both, and watch around 35 thousand dollars. We'll see."
+  }
+ ]
+}
