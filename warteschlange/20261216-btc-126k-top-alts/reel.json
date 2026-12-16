@@ -1,0 +1,34 @@
+{
+ "thema": "btc-126k-top-alts",
+ "frage": {
+  "name": "Bitcoin"
+ },
+ "schluss_frage": "BTC reset, alts rotation?",
+ "szenen": [
+  {
+   "bild": "szene_0.png",
+   "chart": {
+    "base": "BTC",
+    "intervall": "1w",
+    "anzahl": 70,
+    "titel": "BTC \u00b7 1w \u00b7 since mid-2025 \u00b7 live",
+    "box": [
+     40,
+     470,
+     1040,
+     1560
+    ]
+   },
+   "text": "Bitcoin is {vom_hoch} below its high. And one macro chart says: the 126 thousand dollar top could stand for years.",
+   "text_ohne": "One macro chart says: Bitcoin's 126 thousand dollar top could stand for years."
+  },
+  {
+   "bild": "szene_1.png",
+   "text": "Sixteen years of up only, counted in Elliott waves. The fifth wave ends at the October 2025 high, around 126 thousand. Below it: altcoins against Bitcoin, sitting near the bottom."
+  },
+  {
+   "bild": "szene_2.png",
+   "text": "Our view: Bitcoin needs a reset, and 126 thousand may be the top for quite some time. Meanwhile, money could rotate into altcoins like we've never seen before. We'll see."
+  }
+ ]
+}
