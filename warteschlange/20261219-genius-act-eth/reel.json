@@ -1,0 +1,42 @@
+{
+ "thema": "20261219-genius-act-eth",
+ "frage": {
+  "name": "$ETH"
+ },
+ "schluss_frage": "Which L1 wins the stablecoin race?",
+ "szenen": [
+  {
+   "bild": "szene_0.png",
+   "text": "It's confirmed: the GENIUS Act, the US stablecoin law, takes effect on January 18th, 2027. One month to go."
+  },
+  {
+   "bild": "szene_1.png",
+   "text": "What changes: stablecoins need 100 percent reserves in cash and short-term Treasuries, from US-regulated issuers. And every new stablecoin dollar needs a matching dollar of safe collateral."
+  },
+  {
+   "bild": "szene_2.png",
+   "text": "USDT and USDC together are about 240 billion dollars today. Forecasts see one to two trillion in the next two to three years."
+  },
+  {
+   "bild": "szene_3.png",
+   "chart": {
+    "base": "ETH",
+    "intervall": "1w",
+    "anzahl": 52,
+    "titel": "ETH \u00b7 1w \u00b7 last year \u00b7 live",
+    "box": [
+     40,
+     470,
+     1040,
+     1560
+    ]
+   },
+   "text": "And most of that money lives on Ethereum. Here's ETH over the last year: {chg}.",
+   "text_ohne": "And most of that money lives on Ethereum."
+  },
+  {
+   "bild": "szene_4.png",
+   "text": "Our view: this is bullish for Layer 1s, especially Ethereum. More stablecoins mean more activity on the chains that host them. We'll see."
+  }
+ ]
+}
