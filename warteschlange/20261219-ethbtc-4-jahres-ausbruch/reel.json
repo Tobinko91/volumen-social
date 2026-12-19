@@ -1,0 +1,34 @@
+{
+ "thema": "20261219-ethbtc-4-jahres-ausbruch",
+ "frage": {
+  "name": "$ETH"
+ },
+ "schluss_frage": "Is this the start of ETH season?",
+ "szenen": [
+  {
+   "bild": "szene_0.png",
+   "chart": {
+    "base": "ETH",
+    "intervall": "1w",
+    "anzahl": 52,
+    "titel": "ETH \u00b7 1w \u00b7 last year \u00b7 live",
+    "box": [
+     40,
+     470,
+     1040,
+     1560
+    ]
+   },
+   "text": "Ethereum over the last year: {chg}. But zoom out against Bitcoin, and something big is happening.",
+   "text_ohne": "Zoom out on Ethereum against Bitcoin, and something big is happening."
+  },
+  {
+   "bild": "szene_1.png",
+   "text": "ETH against BTC has been in a downtrend for four years. Every rally since 2022 hit the same line. Now Ethereum is breaking out of it."
+  },
+  {
+   "bild": "szene_2.png",
+   "text": "Our view: this is very bullish for Ethereum. If the breakout holds, we see 0.055 to 0.06 Bitcoin per ETH next, then 0.08. We'll see."
+  }
+ ]
+}
