@@ -1,0 +1,38 @@
+{
+ "thema": "20261221-btc-lower-high-eth-zyklus",
+ "frage": {
+  "name": "$ETH"
+ },
+ "schluss_frage": "BTC cycle or ETH cycle next?",
+ "szenen": [
+  {
+   "bild": "szene_0.png",
+   "text": "Bitcoin had its cycle from 2023 to 2025. Is the next one Ethereum's?"
+  },
+  {
+   "bild": "szene_1.png",
+   "chart": {
+    "base": "BTC",
+    "intervall": "1w",
+    "anzahl": 52,
+    "titel": "BTC \u00b7 1w \u00b7 live",
+    "box": [
+     40,
+     470,
+     1040,
+     1560
+    ]
+   },
+   "text": "Our view on Bitcoin: one more rally, but a lower high, below the old top of 126 thousand. Then a bigger drop.",
+   "text_ohne": "Our view on Bitcoin: one more rally, but a lower high, below the old top. Then a bigger drop."
+  },
+  {
+   "bild": "szene_2.png",
+   "text": "And Ethereum outperforms on the way up. In this scenario, ETH breaks its old high, while Bitcoin doesn't."
+  },
+  {
+   "bild": "szene_3.png",
+   "text": "2023 to 2025 was the Bitcoin cycle. 2027 to 2029 could be Ethereum and altcoins. It's a scenario, not a promise. We'll see."
+  }
+ ]
+}

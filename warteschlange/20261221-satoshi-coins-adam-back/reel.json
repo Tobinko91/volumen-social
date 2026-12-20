@@ -1,0 +1,38 @@
+{
+ "thema": "20261221-satoshi-coins-adam-back",
+ "frage": {
+  "name": "$BTC"
+ },
+ "schluss_frage": "Will Satoshi's coins ever move?",
+ "szenen": [
+  {
+   "bild": "szene_0.png",
+   "text": "Breaking: Blockstream co-founder Adam Back says he thinks Satoshi will move his coins. Back has often been named as a Satoshi suspect."
+  },
+  {
+   "bild": "szene_1.png",
+   "text": "Satoshi's early wallets hold an estimated one point one million bitcoin. About five percent of all bitcoin. Untouched since 2009."
+  },
+  {
+   "bild": "szene_2.png",
+   "chart": {
+    "base": "BTC",
+    "intervall": "1w",
+    "anzahl": 104,
+    "titel": "BTC \u00b7 1w \u00b7 live",
+    "box": [
+     40,
+     470,
+     1040,
+     1560
+    ]
+   },
+   "text": "And the market is already nervous: Bitcoin is down from its top. Over the last two years: {chg}.",
+   "text_ohne": "And the market is already nervous: Bitcoin is far below its top."
+  },
+  {
+   "bild": "szene_3.png",
+   "text": "Our view: moving is not selling. A move would cause panic first. But it could also end the lost coins debate, as Back says. We'll see."
+  }
+ ]
+}
