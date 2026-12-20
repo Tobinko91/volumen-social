@@ -1,0 +1,38 @@
+{
+ "thema": "20261220-ake-unlock-21-12",
+ "frage": {
+  "name": "$AKE"
+ },
+ "schluss_frage": "Can buyers absorb the unlock?",
+ "szenen": [
+  {
+   "bild": "szene_0.png",
+   "chart": {
+    "base": "AKE",
+    "intervall": "1d",
+    "anzahl": 45,
+    "titel": "AKE \u00b7 1d \u00b7 live",
+    "box": [
+     40,
+     470,
+     1040,
+     1560
+    ]
+   },
+   "text": "AKE over the last weeks: {chg}. Tomorrow, December 21, more than two billion new tokens unlock.",
+   "text_ohne": "Tomorrow, December 21, more than two billion new AKE tokens unlock."
+  },
+  {
+   "bild": "szene_1.png",
+   "text": "That's about two percent of the total supply, and around nine percent more tokens in circulation. It happens on the twenty-first of every month, until 2029."
+  },
+  {
+   "bild": "szene_2.png",
+   "text": "Last month, AKE crashed forty-two percent on November twentieth. One day before the unlock."
+  },
+  {
+   "bild": "szene_3.png",
+   "text": "Our view: unlocks like this usually put pressure on small caps. Tomorrow shows if buyers can absorb it. We'll see."
+  }
+ ]
+}
