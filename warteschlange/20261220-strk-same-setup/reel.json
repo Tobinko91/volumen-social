@@ -1,0 +1,33 @@
+{
+ "thema": "20261220-strk-same-setup",
+ "frage": {
+  "name": "$STRK"
+ },
+ "schluss_frage": "Next breakout or fakeout?",
+ "szenen": [
+  {
+   "bild": "szene_0.png",
+   "text": "ETH in 2021. SOL in 2023. ZEC in 2025. And now STRK. Same setup?"
+  },
+  {
+   "bild": "szene_1.png",
+   "text": "ETH in 2020: a long base under one line. Then it broke out and ran to a new all-time high."
+  },
+  {
+   "bild": "szene_2.png",
+   "text": "Solana in 2023: flat for a year under a falling line. Then it broke out."
+  },
+  {
+   "bild": "szene_3.png",
+   "text": "Zcash in 2025: ten months under the line. Then one of the biggest moves of the year."
+  },
+  {
+   "bild": "szene_4.png",
+   "text": "And Starknet today: same base, same falling line. But no breakout yet. It's still below the line."
+  },
+  {
+   "bild": "szene_5.png",
+   "text": "Our view: a close above that line would make STRK the next same setup. Until then, it's just a pattern. We'll see."
+  }
+ ]
+}
