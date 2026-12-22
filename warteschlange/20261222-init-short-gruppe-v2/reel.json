@@ -1,0 +1,29 @@
+{
+ "thema": "20261222-init-short-gruppe-v2",
+ "frage": {
+  "name": "$INIT"
+ },
+ "schluss_frage": "Would you have taken this short?",
+ "szenen": [
+  {
+   "bild": "szene_0.png",
+   "text": "Ten oh three this morning. Our Telegram group posts a short signal on INIT. Black on white."
+  },
+  {
+   "bild": "szene_1.png",
+   "text": "Ten twenty nine: close. INIT had pumped almost a hundred percent, and dropped thirteen percent right after our short."
+  },
+  {
+   "bild": "szene_2.png",
+   "text": "With twenty five x leverage, that's up to plus three hundred twenty six percent in twenty six minutes. These are results from the group."
+  },
+  {
+   "bild": "szene_3.png",
+   "text": "But twenty five x cuts both ways. That's why the signal said: risk only half a percent of your account. Not every trade wins."
+  },
+  {
+   "bild": "szene_4.png",
+   "text": "Want the next signal live? Join our free Telegram group, link in bio."
+  }
+ ]
+}
