@@ -1,0 +1,38 @@
+{
+ "thema": "20261222-coinbase-bull-div",
+ "frage": {
+  "name": "$COIN"
+ },
+ "schluss_frage": "Bottom or more pain?",
+ "szenen": [
+  {
+   "bild": "szene_0.png",
+   "chart": {
+    "base": "COIN",
+    "intervall": "1w",
+    "anzahl": 60,
+    "titel": "COIN \u00b7 1w \u00b7 live",
+    "box": [
+     40,
+     470,
+     1040,
+     1560
+    ]
+   },
+   "text": "Coinbase stock over the last year: {chg}. Down almost eighty percent from the top. But the chart is sending a signal.",
+   "text_ohne": "Coinbase stock is down almost eighty percent from its top. But the chart is sending a signal."
+  },
+  {
+   "bild": "szene_1.png",
+   "text": "In December, price made a lower low. But the RSI made a higher low. That's a bullish divergence: sellers are losing strength."
+  },
+  {
+   "bild": "szene_2.png",
+   "text": "The last time this showed up on the daily chart was April 2025. Afterwards, Coinbase rallied about two hundred percent."
+  },
+  {
+   "bild": "szene_3.png",
+   "text": "Our view: Coinbase sits on the key Fibonacci level of its whole rally from 2022. A big correction could be ending here. We'll see."
+  }
+ ]
+}
