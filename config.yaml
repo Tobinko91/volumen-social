@@ -115,6 +115,8 @@ zeitplan:                    # S31 (Tobias 02.11.2026): einmal freigeben, jeder 
     tiktok: "19:00"          # 13:00 ET
     youtube: "20:00"         # 14:00 ET
   sofort_formate: [news, redaktion, redaktion_video, copytrades]   # copytrades: Europa/Asien, nicht US-Zeit   # News, Eilmeldungen, Beitraege aus dem Redaktions-Chat: ueberall sofort
+  sofort_nur_bilder: [redaktion]   # 23.12.2026 Tobias: Reels aus dem Redaktions-Chat auch zur Fensterzeit (Bilder sofort)
+  abstand_min: 90            # 23.12.2026 Tobias: Reels ueber den Tag verteilen, je Kanal mind. 90 Min. Abstand
   nur_video: [tiktok]        # bei „Alle Kanäle“: TikTok nur Videos und Bilderserien (einzelner Knopf geht immer)
 
 youtube:
