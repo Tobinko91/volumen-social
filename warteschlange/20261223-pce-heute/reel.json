@@ -1,0 +1,38 @@
+{
+ "thema": "20261223-pce-heute",
+ "frage": {
+  "name": "$BTC"
+ },
+ "schluss_frage": "Cooler or hotter \u2013 what's your bet?",
+ "szenen": [
+  {
+   "bild": "szene_0.png",
+   "chart": {
+    "base": "BTC",
+    "intervall": "4h",
+    "anzahl": 90,
+    "titel": "BTC \u00b7 4h \u00b7 live",
+    "box": [
+     40,
+     470,
+     1040,
+     1560
+    ]
+   },
+   "text": "Today at eight thirty Eastern, thirteen thirty UTC: PCE, the Fed's favorite inflation number. Bitcoin over the last two weeks: {chg}.",
+   "text_ohne": "Today at eight thirty Eastern, thirteen thirty UTC: PCE, the Fed's favorite inflation number."
+  },
+  {
+   "bild": "szene_1.png",
+   "text": "Markets expect core PCE at zero point two percent for the month, after zero point three. And three point three percent for the year. Futures price a high chance of a Fed hike in January."
+  },
+  {
+   "bild": "szene_2.png",
+   "text": "Cooler than expected: hike odds drop, good for Bitcoin. In line: the January hike stays priced in. Hotter: the hike is locked in, pressure on Bitcoin."
+  },
+  {
+   "bild": "szene_3.png",
+   "text": "And it's Christmas week. Thin markets mean bigger moves. Our view: a cooler print is the surprise nobody expects. We'll see at eight thirty."
+  }
+ ]
+}
