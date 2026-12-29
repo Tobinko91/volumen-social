@@ -4,3 +4,5 @@
 5-55/10 * * * * root /bin/bash /opt/volumen-social/app/tools/live.sh >> /var/log/volumen-social-live.log 2>&1
 # S31 zeitversetzt posten: geplante Kanaele (Instagram/TikTok/YouTube zur US-Hauptzeit), alle 10 Minuten
 2-52/10 * * * * redaktion cd /opt/volumen-social/app && TZ=Europe/Berlin SOCIAL_GEHEIM=/opt/volumen-social SOCIAL_AUSGABE=/opt/volumen-social/ausgabe python3 tools/geplant.py >> /opt/volumen-social/ausgabe/geplant.log 2>&1
+# Upbit-Listing-Alarm jede Minute an Tobias im Redaktions-Bot (Wunsch Tobias 29.12.2026)
+* * * * * redaktion cd /opt/volumen-social/app && SOCIAL_GEHEIM=/opt/volumen-social SOCIAL_AUSGABE=/opt/volumen-social/ausgabe python3 tools/upbit_wache.py >> /opt/volumen-social/ausgabe/upbit.log 2>&1
