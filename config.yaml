@@ -105,6 +105,9 @@ stimme:   # Sobald die Stimme laeuft: Tobias an S30 erinnern (Willkommensvideo b
   voice_id: null                  # optional: feste ID statt Name
   modell: eleven_flash_v2_5  # halbe Zeichen-Kosten (0,5 Credits je Zeichen): ~25.000/Monat passt in Starter (30.000)
 
+upbit_listing:              # 29.12.2026 Tobias: neue Upbit-Listings sofort an ihn im Redaktions-Bot (tools/upbit_wache.py)
+  aktiv: true
+
 instagram:
   story: true               # jeden Instagram-Beitrag auch als Story teilen (Punkt C, 01.11.2026)
 
