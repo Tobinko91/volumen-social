@@ -1,0 +1,25 @@
+{
+ "thema": "20261230-wochenbilanz-signale",
+ "frage": {
+  "name": "$BTC"
+ },
+ "schluss_frage": "Would you have followed these signals?",
+ "szenen": [
+  {
+   "bild": "szene_0.png",
+   "text": "Last week in our signal group: six closed trades, six wins. Plus eighteen percent on the account in one week."
+  },
+  {
+   "bild": "szene_1.png",
+   "text": "Home short, twice. Init short. Power long, the best one. Starknet long. And River long. Every closed signal of the week."
+  },
+  {
+   "bild": "szene_2.png",
+   "text": "To be honest: three positions are still open and not in the score yet. And twenty five x cuts both ways. That's why every signal risks only up to one percent."
+  },
+  {
+   "bild": "szene_3.png",
+   "text": "Want the next signals live? Join our free Telegram group. Links in bio."
+  }
+ ]
+}
