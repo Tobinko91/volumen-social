@@ -92,8 +92,11 @@ def posten(g: dict, beitrag_id: str, ziel: str) -> str:
             ziele.append("youtube")
         # S31: Instagram/TikTok/YouTube zur US-Hauptzeit, Telegram/X sofort; News/Redaktion ueberall sofort
         from social import zeitplan
+        jetzt = time.time()   # 23.12.2026: Reels ueber den Tag verteilen (Abstand je Kanal), `sofort` = Eilmeldung
+        belegt = zeitplan.belegt_sammeln(AUSGABE, bericht.protokoll_laden(PROTOKOLL, jetzt - 86400), ordner.name)
         ziele, spaeter = zeitplan.aufteilen(ziele, bericht.format_aus_ordner(ordner.name),
-                                            medium != video and not ist_karussell, kanaele._cfg(), time.time())
+                                            medium != video and not ist_karussell, kanaele._cfg(), jetzt,
+                                            belegt, (ordner / "sofort").exists())
         if spaeter:
             status.setdefault("geplant", {}).update({k: v for k, v in spaeter.items() if k not in status})
             status_p.write_text(json.dumps(status))
@@ -160,7 +163,7 @@ def posten(g: dict, beitrag_id: str, ziel: str) -> str:
     for k, v in (status.get("geplant") or {}).items():
         if ziel == "alle" and k not in status:
             from social import zeitplan as _zp
-            zeilen.append(f"⏰ {k}: geplant um {_zp.uhr(v)} (US-Hauptzeit)")
+            zeilen.append(f"⏰ {k}: geplant um {_zp.uhr(v)}")
     status_p.write_text(json.dumps(status))
     return "\n".join(zeilen)
 

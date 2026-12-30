@@ -38,7 +38,41 @@ class ZeitplanTest(unittest.TestCase):
         sofort, spaeter = zeitplan.aufteilen(ziele, "markt", True, CFG, ts(14, 31))
         self.assertNotIn("tiktok", sofort + list(spaeter))
         self.assertEqual(zeitplan.aufteilen(ziele, "news", False, CFG, ts(14, 31)), (ziele, {}))
-        self.assertEqual(zeitplan.aufteilen(ziele, "redaktion", False, CFG, ts(9))[1], {})
+        self.assertEqual(zeitplan.aufteilen(ziele, "redaktion", True, CFG, ts(9))[1], {})
+
+    def test_redaktion_reel_wartet_bild_sofort(self):
+        ziele = ["telegram", "x", "instagram", "tiktok"]
+        sofort, spaeter = zeitplan.aufteilen(ziele, "redaktion", False, CFG, ts(10, 20))
+        self.assertEqual(sofort, ["telegram", "x"])
+        self.assertEqual(spaeter, {"instagram": ts(18), "tiktok": ts(19)})
+        self.assertEqual(zeitplan.aufteilen(ziele, "redaktion", True, CFG, ts(10, 20))[1], {})   # Bild: sofort
+        self.assertEqual(zeitplan.aufteilen(ziele, "redaktion", False, CFG, ts(10, 20), eilig=True), (ziele, {}))
+
+    def test_reels_verteilen(self):
+        ziele = ["telegram", "x", "instagram"]
+        belegt = {"instagram": [ts(18)]}
+        self.assertEqual(zeitplan.aufteilen(ziele, "redaktion", False, CFG, ts(10), belegt)[1], {"instagram": ts(19, 30)})
+        belegt = {"instagram": [ts(18), ts(19, 30)]}
+        self.assertEqual(zeitplan.aufteilen(ziele, "redaktion", False, CFG, ts(10), belegt)[1], {"instagram": ts(21)})
+        # Tag voll (letzter Platz 22:30, naechster waere 00:00) -> naechster Tag 18:00
+        belegt = {"instagram": [ts(18), ts(19, 30), ts(21), ts(22, 30)]}
+        self.assertEqual(zeitplan.aufteilen(ziele, "redaktion", False, CFG, ts(10), belegt)[1], {"instagram": ts(18, 0, 3)})
+        # im Fenster, aber gerade erst gepostet -> wartet den Abstand ab
+        sofort, spaeter = zeitplan.aufteilen(ziele, "redaktion", False, CFG, ts(20), {"instagram": [ts(19, 45)]})
+        self.assertEqual(spaeter, {"instagram": ts(21, 15)})
+        self.assertNotIn("instagram", sofort)
+
+    def test_belegt_sammeln(self):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            for n, st in [("a", {"geplant": {"instagram": 5}}), ("b", {"geplant": {"tiktok": 7}, "tiktok": "ok"}),
+                          ("c", {"geplant": {"instagram": 9}, "verworfen": 1}), ("ich", {"geplant": {"instagram": 11}})]:
+                (tmp / n).mkdir(); (tmp / n / "gepostet.json").write_text(json.dumps(st))
+            b = zeitplan.belegt_sammeln(tmp, [{"ereignis": "gepostet", "kanal": "instagram", "ts": 3}], "ich")
+            self.assertEqual(sorted(b["instagram"]), [3, 5])
+            self.assertNotIn("tiktok", b)
+        finally:
+            shutil.rmtree(tmp)
 
     def test_aus(self):
         cfg = dict(CFG, zeitplan={"aktiv": False})
